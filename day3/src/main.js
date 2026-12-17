@@ -82,10 +82,10 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 // ---------------------------------------------------------------- lights
-scene.add(new THREE.HemisphereLight(0x2a3f66, 0x0a0e18, 0.35));
-scene.add(new THREE.AmbientLight(0x18243c, 0.28));
+scene.add(new THREE.HemisphereLight(0x2a3f66, 0x0a0e18, 0.22));
+scene.add(new THREE.AmbientLight(0x18243c, 0.16));
 
-const moonLight = new THREE.DirectionalLight(0xa8bcff, 0.8);
+const moonLight = new THREE.DirectionalLight(0xa8bcff, 1.35);
 moonLight.position.set(-90, 110, -70);
 moonLight.castShadow = true;
 moonLight.shadow.mapSize.set(2048, 2048);
@@ -95,9 +95,15 @@ moonLight.shadow.camera.top = 45;
 moonLight.shadow.camera.bottom = -45;
 moonLight.shadow.camera.far = 320;
 moonLight.shadow.bias = -0.0004;
+moonLight.shadow.normalBias = 0.02;
 scene.add(moonLight);
 
-const treeGlow = new THREE.PointLight(0xffc46b, 45, 55, 1.8);
+// cool rim light from behind-right to separate silhouettes from the sky
+const rimLight = new THREE.DirectionalLight(0x7fa8ff, 0.55);
+rimLight.position.set(70, 55, 85);
+scene.add(rimLight);
+
+const treeGlow = new THREE.PointLight(0xffc46b, 70, 55, 1.8);
 treeGlow.position.set(0, 10, 0);
 scene.add(treeGlow);
 
@@ -214,6 +220,33 @@ function makeWaterNormals(size = 512) {
   g.putImageData(img, 0, 0);
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+function makeNeedleTexture() {
+  // procedural pine-needle strokes for foliage relief
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0e3d20';
+  g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2600; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256;
+    const len = 4 + Math.random() * 7;
+    const a = Math.PI / 2 + (Math.random() - 0.5) * 1.3;
+    const shade = Math.random();
+    g.strokeStyle = shade < 0.45 ? 'rgba(5,24,12,0.55)'
+      : shade < 0.8 ? 'rgba(40,100,55,0.5)' : 'rgba(105,160,92,0.35)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
+    g.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 2);
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
@@ -396,9 +429,10 @@ function respawnFlakeTop(arr, i3, rMax) {
 }
 
 // ---------------------------------------------------------------- pine trees around the island
+const needleTex = makeNeedleTexture();
 {
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3320, roughness: 0.9 });
-  const pineMat = new THREE.MeshStandardMaterial({ color: 0x14301c, roughness: 0.85 });
+  const pineMat = new THREE.MeshStandardMaterial({ map: needleTex, color: 0x93a89a, roughness: 0.8 });
   const snowMat = new THREE.MeshStandardMaterial({ color: 0xa9b8d2, roughness: 0.9 });
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2 + rand(-0.2, 0.2);
@@ -438,7 +472,10 @@ scene.add(tree);
 
   // foliage: stacked cones
   const LAYERS = 7;
-  const foliageMat = new THREE.MeshStandardMaterial({ color: 0x0c351a, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.3 });
+  const foliageMat = new THREE.MeshStandardMaterial({
+    map: needleTex, bumpMap: needleTex, bumpScale: 0.3,
+    color: 0xffffff, roughness: 0.72, metalness: 0.05, envMapIntensity: 0.3,
+  });
   for (let i = 0; i < LAYERS; i++) {
     const t = i / (LAYERS - 1);
     const yBottom = 2.4 + t * 13.6;
@@ -1292,7 +1329,7 @@ const bloom = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
   0.62,  // strength
   0.45,  // radius
-  0.85   // threshold
+  1.0   // threshold
 );
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
