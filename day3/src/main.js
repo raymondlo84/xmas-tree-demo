@@ -96,6 +96,9 @@ moonLight.shadow.camera.bottom = -45;
 moonLight.shadow.camera.far = 320;
 moonLight.shadow.bias = -0.0004;
 moonLight.shadow.normalBias = 0.02;
+moonLight.shadow.radius = 7;      // VSM blur kernel -> soft penumbrae
+moonLight.shadow.blurSamples = 16;
+moonLight.shadow.camera.updateProjectionMatrix();
 scene.add(moonLight);
 
 // cool rim light from behind-right to separate silhouettes from the sky
@@ -248,6 +251,35 @@ function makeNeedleTexture() {
   tex.repeat.set(4, 2);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
+}
+
+// ---------------------------------------------------------------- soft contact shadows
+// radial-gradient blob decals (moon-shadow direction) — read as soft shadows
+// everywhere regardless of shadow-map support
+const SHADOW_DIR = { x: 0.79, z: 0.61 }; // horizontal moon-shadow direction
+const blobTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(8,14,28,0.66)');
+  grad.addColorStop(0.55, 'rgba(8,14,28,0.34)');
+  grad.addColorStop(1, 'rgba(8,14,28,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+})();
+const blobGeo = new THREE.PlaneGeometry(1, 1);
+function addBlob(parent, x, y, z, size, opacity = 1) {
+  const m = new THREE.Mesh(blobGeo, new THREE.MeshBasicMaterial({
+    map: blobTex, transparent: true, depthWrite: false, opacity,
+  }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, y, z);
+  m.scale.set(size, size, 1);
+  m.renderOrder = 2;
+  parent.add(m);
+  return m;
 }
 
 function makeCandyStripeTexture() {
@@ -424,7 +456,9 @@ function respawnFlakeTop(arr, i3, rMax) {
     d.scale.set(s, s * 0.32, s * rand(0.8, 1.3));
     d.rotation.y = rand(0, Math.PI);
     d.receiveShadow = true;
+    d.castShadow = true;
     scene.add(d);
+    addBlob(scene, x + SHADOW_DIR.x * s * 0.35, ISLAND_TOP + 0.03, z + SHADOW_DIR.z * s * 0.35, s * 2.6, 0.7);
   });
 }
 
@@ -454,12 +488,14 @@ const needleTex = makeNeedleTexture();
     pine.position.set(Math.cos(a) * r, ISLAND_TOP, Math.sin(a) * r);
     pine.scale.setScalar(s);
     scene.add(pine);
+    addBlob(pine, (SHADOW_DIR.x * 1.1) / s, 0.02 / s, (SHADOW_DIR.z * 1.1) / s, 4.8 / s, 0.85);
   }
 }
 
 // ---------------------------------------------------------------- the Christmas tree
 const tree = new THREE.Group();
 scene.add(tree);
+addBlob(tree, SHADOW_DIR.x * 2.6, ISLAND_TOP + 0.02, SHADOW_DIR.z * 2.6, 17, 0.8);
 {
   // trunk
   const trunk = new THREE.Mesh(
@@ -607,6 +643,7 @@ function makeGift(w, h, d, color, ribbonColor) {
     const s = rand(0.55, 1.25);
     const gift = makeGift(s, s * rand(0.7, 1.1), s, pick(giftColors), pick(giftColors));
     gift.position.set(Math.cos(a) * r, ISLAND_TOP, Math.sin(a) * r);
+    addBlob(scene, gift.position.x + SHADOW_DIR.x * 0.35, ISLAND_TOP + 0.025, gift.position.z + SHADOW_DIR.z * 0.35, s * 2.1, 0.8);
     gift.rotation.y = rand(0, Math.PI * 2);
     scene.add(gift);
   }
@@ -627,6 +664,7 @@ function makeGift(w, h, d, color, ribbonColor) {
     hook.rotation.z = Math.PI;
     cane.add(hook);
     cane.position.set(Math.cos(a) * 10.5, ISLAND_TOP, Math.sin(a) * 10.5);
+    addBlob(scene, cane.position.x + SHADOW_DIR.x * 0.25, ISLAND_TOP + 0.025, cane.position.z + SHADOW_DIR.z * 0.25, 1.7, 0.8);
     cane.rotation.y = rand(0, Math.PI * 2);
     cane.rotation.z = rand(-0.12, 0.12);
     cane.traverse((o) => { if (o.isMesh) o.castShadow = true; });
@@ -676,6 +714,7 @@ function makeGift(w, h, d, color, ribbonColor) {
   sm.position.set(13.5, ISLAND_TOP, 9);
   sm.rotation.y = -0.35;
   scene.add(sm);
+  addBlob(scene, sm.position.x + SHADOW_DIR.x * 0.5, ISLAND_TOP + 0.025, sm.position.z + SHADOW_DIR.z * 0.5, 3.4, 0.85);
 }
 
 // ---------------------------------------------------------------- the gift train
@@ -812,6 +851,7 @@ let smokeOrigin = new THREE.Vector3();
     b.position.set(Math.cos(a) * 0.92, 1.35 + Math.sin(a) * 0.92, 2.34);
     loco.add(b);
   }
+  addBlob(loco, 0, 0.04, 0, 5.2, 0.9);
   train.add(loco);
   train.userData.loco = loco;
 
@@ -870,6 +910,7 @@ let smokeOrigin = new THREE.Vector3();
       wagon.add(pole);
     }
     train.add(wagon);
+    addBlob(wagon, 0, 0.04, 0, 3.9, 0.9);
     wagons.push(wagon);
   }
   train.userData.wagons = wagons;
