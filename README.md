@@ -1,8 +1,9 @@
-# NVIDIA Holiday Express — versioned demo
+# 🎄 NVIDIA Holiday Express
 
-A three.js Christmas snow-globe: reflective tree with shiny ornaments, a gift
-train circling the track, rippling water, bloom, contained snowfall/fireworks,
-and a glass dome on a gold-trimmed base.
+A three.js Christmas **snow-globe**: a reflective tree with shiny clearcoat
+ornaments and helix string lights, a gift train circling the track, a rippling
+reflective water ring, bloom-lit fireworks and snowfall — all sealed under a
+glass dome on a gold-trimmed wooden base.
 
 ![Snow-globe wide](screenshots/01-snow-globe-wide.png)
 
@@ -12,16 +13,106 @@ and a glass dome on a gold-trimmed base.
 | ![Water ripples](screenshots/04-water-ripples.png) | ![NVIDIA logo](screenshots/05-nvidia-logo.png) |
 | ![Snowman village](screenshots/06-snowman-village.png) | |
 
-## Versioning
+## What's in the scene
 
-One folder per day: `day1`, `day2`, … — older ones are never deleted.
+- **Tree** — layered foliage cones, 100+ clearcoat baubles, spiral light helix,
+  star topper with a point light, gift pile at the base
+- **Gift train** — locomotive with festoon lights, glowing headlamp, smoke,
+  and wagons loaded with presents, circling a full rail track
+- **Water** — mirror-reflective ring (`three/addons` `Water`) with procedural
+  tileable ripple normals; reflects the tree, logo, and sky
+- **Snow-globe dome** — fresnel-rim glass shader, wooden base + gold trim;
+  snowfall and fireworks are contained inside the dome
+- **NVIDIA branding** — extruded eye logo + wordmark, plus mini logos orbiting
+  the tree
+- **Atmosphere** — UnrealBloom + ACES tone mapping, starfield, moon, drifting
+  two-layer snow with wind gusts, twinkling ground sparkles, snowman, candy
+  canes, pine forest, click-to-launch fireworks
 
-- `day<N>/` — full snapshot (`index.html`, `src/`, `assets/`, `VERSION` with the
-  UTC timestamp, and a `node_modules` symlink to the repo's shared modules),
-  so any day runs standalone: `cd day1 && python3 -m http.server 8080`
-- `latest` — symlink to the newest day.
-- Root `index.html`, `src`, `assets` — symlinks through `latest`, so the dev
-  server (repo root) always serves the newest day. Refreshing an open tab at
-  the server URL picks up the new day.
-- `new-version.sh` — copies current `latest` into the next `day<N>`, stamps
-  `VERSION`, repoints `latest`. Run by the daily automation at 9:00 AM PT.
+## Requirements
+
+- A modern desktop browser with **WebGL2** (Chrome, Edge, Firefox, Safari 16+)
+- **Nothing to install.** three.js r169 is vendored in `node_modules/three`
+  (committed to the repo), so there is no build step and no `npm install`.
+- Any static file server. The easiest: Python 3 (preinstalled on macOS/Linux).
+
+## Run it
+
+```bash
+git clone https://github.com/raymondlo84/xmas-tree-demo.git
+cd xmas-tree-demo
+python3 -m http.server 8471
+```
+
+Open <http://127.0.0.1:8471/> — the root `index.html` symlinks through
+`latest`, so you always get the newest day.
+
+> Don't open `index.html` with `file://` — the ES-module import map and the
+> SVG logo fetch need HTTP. Any static server works
+> (`npx serve`, `php -S`, nginx, …).
+
+To run an older version instead, serve that folder directly:
+
+```bash
+cd day1 && python3 -m http.server 8080   # then open http://127.0.0.1:8080/
+```
+
+## Controls
+
+| Input | Action |
+|---|---|
+| Drag | Orbit the globe |
+| Scroll / pinch | Zoom (14–110 units) |
+| Click / tap anywhere | Launch a firework at that spot |
+
+### Debug / capture hooks (URL parameters)
+
+| Parameter | Effect |
+|---|---|
+| `?ff=<seconds>` | Fast-forward the simulation before first render (e.g. `?ff=8` to skip the opening seconds) |
+| `?cam=x,y,z[,tx,ty,tz]` | Override camera position and look-at target for screenshots, e.g. `?cam=10,7,16,0,11,0` |
+
+## Repository layout
+
+```
+├── day1/ day2/ day3/      # full per-day snapshots (never deleted)
+│   ├── index.html         # import map + HUD
+│   ├── src/main.js        # the whole scene
+│   ├── assets/            # nvidia.svg logo
+│   └── VERSION            # UTC timestamp of the snapshot
+├── latest -> day3         # symlink to the newest day
+├── index.html / src / assets   # root symlinks through latest
+├── screenshots/           # README gallery captures
+├── new-version.sh         # creates the next day folder, stamps VERSION,
+│                          #   repoints latest (idempotent per day)
+└── node_modules/three     # vendored three.js r169 (offline-capable)
+```
+
+Each `day<N>/` also contains a `node_modules` symlink to the repo's shared
+modules, so any day runs standalone from its own folder.
+
+## Versioning workflow
+
+One folder per day of work — older versions are **never** removed:
+
+1. `./new-version.sh` copies current `latest` into `day<N>`, stamps `VERSION`,
+   repoints the `latest` symlink (safe to re-run the same day).
+2. Edit `day<N>/src/main.js` (or create the next day for the next change).
+3. A daily automation runs this at 9:00 AM PT: research one idea, make the
+   scene prettier, verify headlessly, push.
+
+## Troubleshooting
+
+- **Black screen / "LOADING…" stuck** — the browser lacks WebGL2, or the page
+  was opened via `file://`. Use a current browser over HTTP.
+- **Low frame rate** — the scene is heavy on software renderers (SwiftShader /
+  VMs). On a real GPU it runs smoothly; reduce `textureWidth/Height` in the
+  `Water` options or disable `UnrealBloomPass` in `src/main.js` if needed.
+- **`new-version.sh` says the day exists** — by design: same-day edits go into
+  the current day folder; run the script again tomorrow for `day<N+1>`.
+
+## Credits
+
+Built with [three.js](https://threejs.org) r169 (MIT). NVIDIA and the NVIDIA
+logo are trademarks of NVIDIA Corporation; this is a fan demo, not an
+official NVIDIA project.
