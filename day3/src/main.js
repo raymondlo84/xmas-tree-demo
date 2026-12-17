@@ -262,8 +262,8 @@ const blobTex = (() => {
   c.width = c.height = 128;
   const g = c.getContext('2d');
   const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(8,14,28,0.66)');
-  grad.addColorStop(0.55, 'rgba(8,14,28,0.34)');
+  grad.addColorStop(0, 'rgba(8,14,28,0.8)');
+  grad.addColorStop(0.55, 'rgba(8,14,28,0.44)');
   grad.addColorStop(1, 'rgba(8,14,28,0)');
   g.fillStyle = grad;
   g.fillRect(0, 0, 128, 128);
