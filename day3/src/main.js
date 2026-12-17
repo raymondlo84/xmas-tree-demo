@@ -44,7 +44,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = 0.82;
 container.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -82,10 +82,10 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 // ---------------------------------------------------------------- lights
-scene.add(new THREE.HemisphereLight(0x2a3f66, 0x0a0e18, 0.22));
-scene.add(new THREE.AmbientLight(0x18243c, 0.16));
+scene.add(new THREE.HemisphereLight(0x2a3f66, 0x0a0e18, 0.16));
+scene.add(new THREE.AmbientLight(0x18243c, 0.1));
 
-const moonLight = new THREE.DirectionalLight(0xa8bcff, 1.35);
+const moonLight = new THREE.DirectionalLight(0xa8bcff, 1.0);
 moonLight.position.set(-90, 110, -70);
 moonLight.castShadow = true;
 moonLight.shadow.mapSize.set(2048, 2048);
@@ -102,7 +102,7 @@ moonLight.shadow.camera.updateProjectionMatrix();
 scene.add(moonLight);
 
 // cool rim light from behind-right to separate silhouettes from the sky
-const rimLight = new THREE.DirectionalLight(0x7fa8ff, 0.55);
+const rimLight = new THREE.DirectionalLight(0x7fa8ff, 0.45);
 rimLight.position.set(70, 55, 85);
 scene.add(rimLight);
 
@@ -1370,7 +1370,7 @@ const bloom = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
   0.62,  // strength
   0.45,  // radius
-  1.0   // threshold
+  0.95   // threshold
 );
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
