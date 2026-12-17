@@ -1,5 +1,19 @@
 # NVIDIA Holiday Express — versioned demo
 
+A three.js Christmas snow-globe: reflective tree with shiny ornaments, a gift
+train circling the track, rippling water, bloom, contained snowfall/fireworks,
+and a glass dome on a gold-trimmed base.
+
+![Snow-globe wide](screenshots/01-snow-globe-wide.png)
+
+| | |
+|---|---|
+| ![Tree ornaments](screenshots/02-tree-ornaments.png) | ![Gift train](screenshots/03-gift-train.png) |
+| ![Water ripples](screenshots/04-water-ripples.png) | ![NVIDIA logo](screenshots/05-nvidia-logo.png) |
+| ![Snowman village](screenshots/06-snowman-village.png) | |
+
+## Versioning
+
 One folder per day: `day1`, `day2`, … — older ones are never deleted.
 
 - `day<N>/` — full snapshot (`index.html`, `src/`, `assets/`, `VERSION` with the
