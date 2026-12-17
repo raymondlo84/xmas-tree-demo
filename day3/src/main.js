@@ -1368,8 +1368,8 @@ const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
-  0.62,  // strength
-  0.45,  // radius
+  0.85,  // strength
+  0.6,   // radius
   0.95   // threshold
 );
 composer.addPass(bloom);
