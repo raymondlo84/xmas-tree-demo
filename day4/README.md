@@ -85,7 +85,7 @@ cd day1 && python3 -m http.server 8080   # then open http://127.0.0.1:8080/
 | `?ff=<seconds>` | Fast-forward the simulation before first render (e.g. `?ff=8` to skip the opening seconds) |
 | `?cam=x,y,z[,tx,ty,tz]` | Override camera position and look-at target for screenshots, e.g. `?cam=10,7,16,0,11,0` |
 | `?noaurora=1` | Hide the aurora bands (diagnostic A/B) |
-| `?bloom=1` | Force the full bloom/composer chain back on for mobile (see Mobile below) |
+| `?bloom=full` / `?bloom=off` | Mobile bloom A/B: force the full-resolution glow chain, or disable bloom entirely (lite) |
 
 ## Repository layout
 
@@ -120,19 +120,24 @@ One folder per day of work — older versions are **never** removed:
 ## Mobile
 
 Phones (coarse pointer or mobile UA) automatically get a **lite render path**:
-no bloom/composer chain (direct render — tone mapping still applied per
-material), a static glossy water ring instead of real-time reflections (the
-`Water` addon re-renders the whole scene from a mirrored camera every frame),
-no shadow-map pass (the blob contact-shadow decals remain), pixel ratio 1.0
-and MSAA off. Every scene element stays — tree, train, Santa, aurora, snow,
-fireworks — only the expensive per-frame passes are reduced.
+pixel ratio 1.0, MSAA off, no shadow-map pass (the blob contact-shadow decals
+remain, so grounding is kept), and a static glossy water ring instead of
+real-time reflections (the `Water` addon re-renders the whole scene from a
+mirrored camera every frame). Every scene element stays — tree, train, Santa,
+aurora, snow, fireworks.
 
-Why: iOS Safari's compositor was observed dropping pure-black tile bands over
-the canvas for a few frames during camera movement on this scene (a WebKit
-presentation bug that reproduces on all day versions, device depth 24-bit).
-Cutting the per-frame GPU cost closed the race window — confirmed fixed by
-the user on iPhone with build b7. Add `?bloom=1` to force the full glow chain
-back on for comparison.
+**Bloom on phones runs at half resolution by default** — the blur mips cost
+~¼ of the pixels, so the glow stays (softer/dreamier) while the per-frame GPU
+cost stays inside the stable budget.
+
+Why all this: iOS Safari's compositor was observed dropping pure-black tile
+bands over the canvas for a few frames during camera movement on this scene
+(a WebKit presentation bug that reproduces on all day versions, device depth
+24-bit). Cutting the per-frame GPU cost closed the race window — confirmed
+fixed by the user on iPhone with build b7 (bloom off). Build b8 restores the
+glow at half resolution; if that ever flickers again, `?bloom=off` is the
+proven-stable fallback and `?bloom=full` re-enables the heavy chain for
+comparison.
 
 ## Troubleshooting
 

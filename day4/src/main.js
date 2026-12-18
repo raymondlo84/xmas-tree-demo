@@ -23,14 +23,17 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const IS_MOBILE = window.matchMedia('(pointer: coarse)').matches ||
   /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-// ?bloom=1 forces the full post-processing chain back on mobile (visual A/B
-// against the lite path). LITE_RENDER = the reduced mobile render path:
-// no composer/bloom, no water reflection pass, no shadow pass, dpr 1.0 —
-// it cuts per-frame GPU cost to a fraction, which is what the iOS
-// presentation bug (pure-black tile bands during camera movement, repro on
-// day3 AND day4) scales with.
-const FORCE_BLOOM = new URLSearchParams(location.search).get('bloom') === '1';
-const LITE_RENDER = IS_MOBILE && !FORCE_BLOOM;
+// Bloom tiers. Desktop always gets the full chain. Phones default to a
+// HALF-resolution bloom: the blur mips cost ~1/4 of the pixels, which keeps
+// iOS Safari's compositor out of its black-tile-bug race window (the
+// no-bloom lite path proved the bug scales with per-frame GPU cost; the user
+// confirmed b7 stable). ?bloom=full / ?bloom=off override for A/B.
+const BLOOM_PARAM = new URLSearchParams(location.search).get('bloom');
+const BLOOM_MODE = !IS_MOBILE ? 'full'
+  : BLOOM_PARAM === 'off' ? 'off'
+  : BLOOM_PARAM === 'full' ? 'full' : 'half';
+const USE_COMPOSER = BLOOM_MODE !== 'off';
+const BLOOM_SCALE = BLOOM_MODE === 'half' ? 0.5 : 1.0;
 
 const NVIDIA_GREEN = 0x76b900;
 const GOLD = 0xffd166;
@@ -56,9 +59,9 @@ function treeRadiusAt(y) {
 // ---------------------------------------------------------------- renderer / scene
 const container = document.getElementById('app');
 const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_MOBILE ? (LITE_RENDER ? 1.0 : 1.5) : 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_MOBILE ? 1.0 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.shadowMap.enabled = !LITE_RENDER; // lite: skip the whole shadow-map pass
+renderer.shadowMap.enabled = !IS_MOBILE; // phones: skip the whole shadow-map pass
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.82;
@@ -359,8 +362,8 @@ function makeCandyStripeTexture() {
   island.receiveShadow = true;
   scene.add(island);
 
-  if (LITE_RENDER) {
-    // lite: the Water addon re-renders the ENTIRE scene from a mirrored
+  if (IS_MOBILE) {
+    // phones: the Water addon re-renders the ENTIRE scene from a mirrored
     // camera every frame — the most expensive pass after the main one.
     // A glossy static ring (env-map reflections) keeps the look for a
     // fraction of the cost. Blob decals keep the grounding effect.
@@ -1722,10 +1725,9 @@ function updateSantaTrail(dt) {
 }
 
 // ---------------------------------------------------------------- post-processing (bloom)
-// LITE_RENDER (mobile) skips the composer chain entirely — UnrealBloomPass
-// runs several full-resolution passes per frame and is the biggest
-// remaining GPU cost after the main scene render.
-const composer = LITE_RENDER ? null : new EffectComposer(renderer);
+// Phones run the composer with a resolution-scaled bloom (see BLOOM_MODE);
+// ?bloom=off drops the composer entirely (the proven-stable b7 lite path).
+const composer = USE_COMPOSER ? new EffectComposer(renderer) : null;
 if (composer) {
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(
@@ -1734,6 +1736,13 @@ if (composer) {
     0.6,   // radius
     0.95   // threshold
   );
+  // EffectComposer.setSize forwards to every pass, so scale the bloom's
+  // internal mips by patching its setSize (constructor resolution is
+  // overwritten by addPass)
+  if (BLOOM_SCALE !== 1.0) {
+    const baseSetSize = bloom.setSize.bind(bloom);
+    bloom.setSize = (w, h) => baseSetSize(w * BLOOM_SCALE, h * BLOOM_SCALE);
+  }
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 }
