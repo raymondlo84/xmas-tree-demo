@@ -87,6 +87,7 @@ cd day1 && python3 -m http.server 8080   # then open http://127.0.0.1:8080/
 | `?noaurora=1` | Hide the aurora bands (diagnostic A/B) |
 | `?bloom=full` / `?bloom=half` / `?bloom=off` | Mobile bloom A/B: full-resolution glow, the lighter half-res setting, or no bloom at all |
 | `?water=off` | Phones: drop real-time water reflections for the static glossy ring |
+| `?aa=off` | Drop 4× MSAA everywhere (A/B) |
 
 ## Repository layout
 
@@ -121,9 +122,10 @@ One folder per day of work — older versions are **never** removed:
 ## Mobile
 
 Phones (coarse pointer or mobile UA) automatically get a **lite render path**:
-pixel ratio 1.0, MSAA off, and no shadow-map pass (the blob contact-shadow
-decals remain, so grounding is kept). Every scene element stays — tree,
-train, Santa, aurora, snow, fireworks.
+pixel ratio 1.0, no shadow-map pass (the blob contact-shadow decals remain,
+so grounding is kept), and 4× MSAA — applied via render-target samples on the
+composer (`?aa=off` to drop). Every scene element stays — tree, train, Santa,
+aurora, snow, fireworks.
 
 **Bloom on phones runs at three-quarter resolution by default** — sharper
 glow than the old half-res setting while staying ~44% cheaper than full-res,

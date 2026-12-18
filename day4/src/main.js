@@ -47,6 +47,15 @@ const BLOOM_SCALE = BLOOM_MODE === 'half' ? 0.5
 const WATER_PARAM = new URLSearchParams(location.search).get('water');
 const USE_WATER_REFLECTION = !IS_MOBILE || WATER_PARAM !== 'off';
 
+// MSAA: on everywhere by default (?aa=off to drop). The renderer's
+// `antialias` flag only affects the DIRECT canvas path; the composer path
+// needs `samples` on its render targets (see the composer block) or the
+// scene is un-antialiased regardless. Phones get AA back per user request —
+// tile-based Apple GPUs resolve MSAA cheaply, and the flicker bug scaled
+// with overall per-frame cost, not MSAA alone.
+const AA_PARAM = new URLSearchParams(location.search).get('aa');
+const USE_AA = AA_PARAM !== 'off';
+
 const NVIDIA_GREEN = 0x76b900;
 const GOLD = 0xffd166;
 const ISLAND_R = 30;          // island radius
@@ -70,7 +79,7 @@ function treeRadiusAt(y) {
 
 // ---------------------------------------------------------------- renderer / scene
 const container = document.getElementById('app');
-const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ antialias: USE_AA, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_MOBILE ? 1.0 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = !IS_MOBILE; // phones: skip the whole shadow-map pass
@@ -1743,8 +1752,21 @@ function updateSantaTrail(dt) {
 // ---------------------------------------------------------------- post-processing (bloom)
 // Phones run the composer with a resolution-scaled bloom (see BLOOM_MODE);
 // ?bloom=off drops the composer entirely (the proven-stable b7 lite path).
-const composer = USE_COMPOSER ? new EffectComposer(renderer) : null;
-if (composer) {
+// The composer gets a custom render target WITH MSAA samples: the renderer's
+// `antialias` flag never reaches this path — without `samples` here the
+// scene renders un-antialiased into the composer's targets no matter what
+// the flag says. ?aa=off drops multisampling.
+let composer = null;
+if (USE_COMPOSER) {
+  const dbs = renderer.getDrawingBufferSize(new THREE.Vector2());
+  composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(dbs.x, dbs.y, {
+    type: THREE.HalfFloatType,
+    samples: USE_AA ? 4 : 0,
+  }));
+  // with a custom RT the constructor takes its raw dimensions as
+  // _width/_height (breaking the CSS convention) — re-sync via setSize so
+  // every pass gets CSS-relative sizes (RT resize is a no-op here)
+  composer.setSize(window.innerWidth, window.innerHeight);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
@@ -1912,6 +1934,7 @@ window.__holiday = {
   get autoRotate() { return controls.autoRotate; },
   get santa() { return santa; },
   get scene() { return scene; },
+  get composer() { return composer; },
   controls,
 };
 
