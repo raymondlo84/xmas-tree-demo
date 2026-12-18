@@ -1798,6 +1798,19 @@ function animate() {
   const dt = Math.min(clock.getDelta(), 0.05);
   elapsed += dt;
 
+  // NaN watchdog: a degenerate two-finger pinch (both fingers landing on the
+  // same point) can poison the camera with NaN inside OrbitControls, blanking
+  // the scene forever while the fps counter keeps ticking. The vendored
+  // controls now guard the division; this reset is the second line of defense.
+  {
+    const p = camera.position;
+    const t = controls.target;
+    if (!Number.isFinite(p.x + p.y + p.z) || !Number.isFinite(t.x + t.y + t.z)) {
+      camera.position.set(0, 20, 80);
+      controls.target.set(0, 14, 0);
+    }
+  }
+
   controls.update();
   updateTrain(dt);
   updateSnow(dt, elapsed);
