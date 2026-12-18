@@ -715,7 +715,10 @@ function makeGift(w, h, d, color, ribbonColor) {
     cane.add(stick);
     const hook = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.14, 10, 20, Math.PI), caneMat);
     hook.position.set(0.45, 3.2, 0);
-    hook.rotation.z = Math.PI;
+    // NO rotation here: the default arc (u = 0..PI) is the UPPER half-ring,
+    // which arches from the stick top (0, 3.2) over (0.45, 3.65) to the free
+    // end at (0.9, 3.2) — a proper shepherd's crook. The old rotation.z = PI
+    // flipped it into a downward-bulging "U" (upside-down candy cane).
     cane.add(hook);
     cane.position.set(Math.cos(a) * 10.5, ISLAND_TOP, Math.sin(a) * 10.5);
     addBlob(scene, cane.position.x + SHADOW_DIR.x * 0.25, ISLAND_TOP + 0.06, cane.position.z + SHADOW_DIR.z * 0.25, 1.7, 0.8);
