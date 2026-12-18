@@ -23,17 +23,21 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const IS_MOBILE = window.matchMedia('(pointer: coarse)').matches ||
   /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-// Bloom tiers. Desktop always gets the full chain. Phones default to a
-// HALF-resolution bloom: the blur mips cost ~1/4 of the pixels, which keeps
-// iOS Safari's compositor out of its black-tile-bug race window (the
-// no-bloom lite path proved the bug scales with per-frame GPU cost; the user
-// confirmed b7 stable). ?bloom=full / ?bloom=off override for A/B.
+// Bloom tiers. Desktop always gets the full chain. Phones default to
+// THREE-QUARTER resolution: 2.25x the pixels of the old half-res setting
+// (sharper glow) while staying ~44% cheaper than full — inside the per-frame
+// budget that keeps iOS Safari's compositor out of its black-tile-bug race
+// window (the bug scales with per-frame GPU cost; b9's half-res + water was
+// user-confirmed stable). ?bloom=half restores the old lighter setting,
+// ?bloom=full the heavy chain, ?bloom=off drops the composer entirely.
 const BLOOM_PARAM = new URLSearchParams(location.search).get('bloom');
 const BLOOM_MODE = !IS_MOBILE ? 'full'
   : BLOOM_PARAM === 'off' ? 'off'
-  : BLOOM_PARAM === 'full' ? 'full' : 'half';
+  : BLOOM_PARAM === 'full' ? 'full'
+  : BLOOM_PARAM === 'half' ? 'half' : 'three-quarter';
 const USE_COMPOSER = BLOOM_MODE !== 'off';
-const BLOOM_SCALE = BLOOM_MODE === 'half' ? 0.5 : 1.0;
+const BLOOM_SCALE = BLOOM_MODE === 'half' ? 0.5
+  : BLOOM_MODE === 'three-quarter' ? 0.75 : 1.0;
 
 // Water tiers. Desktop: full 1024² real-time reflections. Phones: the same
 // Water addon at a 256² reflection RT with coarser ring geometry — the
