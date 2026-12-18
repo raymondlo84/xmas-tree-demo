@@ -2,8 +2,9 @@
 
 A three.js Christmas **snow-globe**: a reflective tree with shiny clearcoat
 ornaments and helix string lights, a gift train circling the track, a rippling
-reflective water ring, bloom-lit fireworks and snowfall — all sealed under a
-glass dome on a gold-trimmed wooden base.
+reflective water ring, Santa's sleigh circling the dome under aurora curtains,
+bloom-lit fireworks and snowfall — all sealed under a glass dome on a
+gold-trimmed wooden base.
 
 ![Snow-globe wide](screenshots/01-snow-globe-wide.png)
 
@@ -12,11 +13,17 @@ glass dome on a gold-trimmed wooden base.
 | ![Tree ornaments](screenshots/02-tree-ornaments.png) | ![Gift train](screenshots/03-gift-train.png) |
 | ![Water ripples](screenshots/04-water-ripples.png) | ![NVIDIA logo](screenshots/05-nvidia-logo.png) |
 | ![Snowman village](screenshots/06-snowman-village.png) | |
+| ![Santa's sleigh](screenshots/07-santa-sleigh.png) | ![Aurora borealis](screenshots/08-aurora.png) |
 
 ## What's in the scene
 
-- **Tree** — layered foliage cones, 100+ clearcoat baubles, spiral light helix,
-  star topper with a point light, gift pile at the base
+- **Tree** — layered foliage cones, 100+ clearcoat baubles, spiral light helix
+  with a running brightness chase wave, star topper with a point light, gift
+  pile at the base
+- **Santa's sleigh** — Santa and two reindeer (Rudolph's nose glows) fly a
+  banked circuit inside the dome, trailing golden sparkles and a blinking beacon
+- **Aurora borealis** — two animated shader curtains with crisp lower edges
+  flow around the dome sky
 - **Gift train** — locomotive with festoon lights, glowing headlamp, smoke,
   and wagons loaded with presents, circling a full rail track
 - **Water** — mirror-reflective ring (`three/addons` `Water`) with procedural
@@ -27,7 +34,8 @@ glass dome on a gold-trimmed wooden base.
   the tree
 - **Atmosphere** — UnrealBloom + ACES tone mapping, starfield, moon, drifting
   two-layer snow with wind gusts, twinkling ground sparkles, snowman, candy
-  canes, pine forest, click-to-launch fireworks
+  canes, pine forest, click-to-launch fireworks (orbit-dragging no longer
+  triggers them), on-demand synthesized "Jingle Bells" chiptune, fps readout
 
 ## Requirements
 
@@ -61,9 +69,11 @@ cd day1 && python3 -m http.server 8080   # then open http://127.0.0.1:8080/
 
 | Input | Action |
 |---|---|
-| Drag | Orbit the globe |
+| Drag | Orbit the globe (dragging never launches fireworks) |
 | Scroll / pinch | Zoom (14–110 units) |
-| Click / tap anywhere | Launch a firework at that spot |
+| Click / tap | Launch a firework at that spot |
+| 🔄 button | Toggle camera auto-rotation |
+| 🔔 button | Toggle the synthesized "Jingle Bells" chiptune (WebAudio, zero assets, off by default) |
 
 ### Debug / capture hooks (URL parameters)
 
@@ -75,12 +85,12 @@ cd day1 && python3 -m http.server 8080   # then open http://127.0.0.1:8080/
 ## Repository layout
 
 ```
-├── day1/ day2/ day3/      # full per-day snapshots (never deleted)
+├── day1/ day2/ day3/ day4/  # full per-day snapshots (never deleted)
 │   ├── index.html         # import map + HUD
 │   ├── src/main.js        # the whole scene
 │   ├── assets/            # nvidia.svg logo
 │   └── VERSION            # UTC timestamp of the snapshot
-├── latest -> day3         # symlink to the newest day
+├── latest -> day4         # symlink to the newest day
 ├── index.html / src / assets   # root symlinks through latest
 ├── screenshots/           # README gallery captures
 ├── new-version.sh         # creates the next day folder, stamps VERSION,
