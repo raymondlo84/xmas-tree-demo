@@ -414,9 +414,9 @@ function makeCandyStripeTexture() {
     );
     water.rotation.x = -Math.PI / 2;
     water.position.y = 0.02;
-    // ripple tiling density: 5.0 read too fine/noisy (user feedback);
-    // 3.0 verified as the natural-water balance (2.5 goes blobby)
-    water.material.uniforms['size'].value = 3.0;
+    // ripple tiling density: user preference — 2.0 (large, sparse swells).
+    // History: 5.0 too dense, 3.0 verified natural, 2.5 blobby-ish, 2.0 = final.
+    water.material.uniforms['size'].value = 2.0;
     scene.add(water);
     scene.userData.water = water;
   }
