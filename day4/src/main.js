@@ -1377,12 +1377,16 @@ function updateLogos(t, dt) {
     o.mesh.position.set(Math.cos(a) * o.radius, o.height + Math.sin(t * 1.3 + o.phase) * 0.6, Math.sin(a) * o.radius);
     o.mesh.rotation.y += o.spin * dt;
     o.mesh.rotation.z = Math.sin(t + o.phase) * 0.15;
+    // never let a mini logo fly through the camera's near field — zoomed in,
+    // one passing a unit or two from the lens would blot out the view
+    o.mesh.visible = o.mesh.position.distanceTo(camera.position) > 4.5;
   });
 }
 
 // ---------------------------------------------------------------- aurora borealis
 // two slow-flowing light curtains high inside the dome (additive shader ribbons)
 const auroraMats = [];
+const auroraMeshes = [];
 {
   const vertexShader = /* glsl */ `
     varying vec2 vUv;
@@ -1400,13 +1404,20 @@ const auroraMats = [];
       float flow2 = sin(x * 17.0 - uSeed + uTime * 0.80 + y * 4.0) * 0.5 + 0.5;
       float curtain = pow(flow, 1.8) * (0.5 + 0.5 * flow2);
       float rays = 0.4 + 0.6 * sin(x * 46.0 + uTime * 1.1 + sin(x * 13.0 + uSeed) * 3.0);
-      // sharp lower boundary + soft top, like a real aurora curtain
-      float edge = smoothstep(0.0, 0.07, y) * smoothstep(1.0, 0.5, y);
+      // sharp lower boundary + soft top, like a real aurora curtain.
+      // NOTE: spec-safe form — smoothstep(1.0, 0.5, y) has edge0 > edge1,
+      // which is UNDEFINED per the GLSL ES spec; desktop GPUs tolerate it,
+      // mobile drivers may emit garbage/NaN (which bloom then smears into
+      // square patches). Always write 1.0 - smoothstep(lo, hi, y).
+      float edge = smoothstep(0.0, 0.07, y) * (1.0 - smoothstep(0.5, 1.0, y));
       vec3 green  = vec3(0.25, 1.00, 0.55);
       vec3 violet = vec3(0.65, 0.35, 1.00);
       vec3 col = mix(green, violet, clamp(y * 0.9 + 0.25 * sin(x * 6.0 + uTime * 0.3 + uSeed), 0.0, 1.0));
-      float a = curtain * edge * rays * 0.50;
-      gl_FragColor = vec4(col * (0.8 + 0.6 * curtain), a);
+      // hash dither: breaks 8-bit banding in the soft gradients (banding can
+      // read as patchy squares on phone panels) without being visible
+      float dither = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+      float a = curtain * edge * rays * 0.50 + dither * 0.012 * edge;
+      gl_FragColor = vec4(col * (0.8 + 0.6 * curtain), max(a, 0.0));
     }`;
   const bands = [
     { rTop: 30, rBot: 32, h: 16, y: 18.0, thetaStart: 0.4, thetaLength: 2.9, seed: 0.0 },
@@ -1427,7 +1438,13 @@ const auroraMats = [];
     mesh.renderOrder = 5;
     scene.add(mesh);
     auroraMats.push(mat);
+    auroraMeshes.push(mesh);
   });
+}
+// debug hook: ?noaurora=1 hides the aurora bands — A/B test on devices where
+// the aurora is suspected of rendering artifacts
+if (new URLSearchParams(location.search).get('noaurora') === '1') {
+  auroraMeshes.forEach((m) => { m.visible = false; });
 }
 
 // ---------------------------------------------------------------- Santa's sleigh
