@@ -15,6 +15,14 @@ import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // ---------------------------------------------------------------- constants
+// Mobile tier: iOS Safari's compositor has a presentation bug (pure-black
+// tile bands across the canvas for a few frames during gestures — see the
+// screen-recording analysis: fixed full-width band, RGB(0,0,0), recovers in
+// 2-4 frames). The failure scales with per-frame GPU cost, so phones get a
+// reduced tier: no MSAA, lower pixel ratio, lighter reflection/shadow maps.
+const IS_MOBILE = window.matchMedia('(pointer: coarse)').matches ||
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
 const NVIDIA_GREEN = 0x76b900;
 const GOLD = 0xffd166;
 const ISLAND_R = 30;          // island radius
@@ -38,8 +46,8 @@ function treeRadiusAt(y) {
 
 // ---------------------------------------------------------------- renderer / scene
 const container = document.getElementById('app');
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_MOBILE ? 1.5 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -88,7 +96,7 @@ scene.add(new THREE.AmbientLight(0x18243c, 0.1));
 const moonLight = new THREE.DirectionalLight(0xa8bcff, 1.0);
 moonLight.position.set(-90, 110, -70);
 moonLight.castShadow = true;
-moonLight.shadow.mapSize.set(2048, 2048);
+moonLight.shadow.mapSize.set(IS_MOBILE ? 1024 : 2048, IS_MOBILE ? 1024 : 2048);
 moonLight.shadow.camera.left = -45;
 moonLight.shadow.camera.right = 45;
 moonLight.shadow.camera.top = 45;
@@ -344,8 +352,8 @@ function makeCandyStripeTexture() {
 
   const waterNormals = makeWaterNormals();
   const water = new Water(new THREE.RingGeometry(ISLAND_R + 0.6, DOME_R - 1.5, 96, 48), {
-    textureWidth: 1024,
-    textureHeight: 1024,
+    textureWidth: IS_MOBILE ? 512 : 1024,
+    textureHeight: IS_MOBILE ? 512 : 1024,
     waterNormals,
     sunDirection: moonLight.position.clone().normalize(),
     sunColor: 0xd6e4ff,
