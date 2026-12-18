@@ -6,6 +6,14 @@
 <title>NVIDIA Holiday Express — 3D Christmas Tree</title>
 <style>
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #04060f; }
+  html, body {
+    /* gestures belong to the scene: no browser pinch/double-tap zoom, no
+       rubber-banding — both were viewport-size churn sources on iOS */
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
   #app { position: fixed; inset: 0; }
   canvas { display: block; }
   #hud {
@@ -54,7 +62,7 @@
   <div id="app"></div>
   <div id="hud">
     <h1>🎄 NVIDIA Holiday Express</h1>
-    <p>drag to orbit · scroll to zoom · click for fireworks · <span id="fps">–</span> fps · <span id="build">build b2</span></p>
+    <p>drag to orbit · scroll to zoom · click for fireworks · <span id="fps">–</span> fps · <span id="build">build b3</span></p>
   </div>
   <div id="controls">
     <button id="btn-rotate">🔄 Auto-rotate: on</button>

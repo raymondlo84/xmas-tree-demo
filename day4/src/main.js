@@ -1680,12 +1680,44 @@ composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 // ---------------------------------------------------------------- resize
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+// iOS Safari changes the layout/visual viewport when toolbars collapse, on
+// rotation, and during/after pinch gestures — sometimes without a timely
+// window.resize. A stale canvas size then leaves black bands (page
+// background) beside/below the rendered scene, flickering as the toolbar
+// animates. Listen to every viewport signal and apply at most one resize
+// per frame.
+let lastW = window.innerWidth;
+let lastH = window.innerHeight;
+let resizePending = false;
+function applyResize() {
+  resizePending = false;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (w === 0 || h === 0 || (w === lastW && h === lastH)) return;
+  lastW = w;
+  lastH = h;
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  composer.setSize(window.innerWidth, window.innerHeight);
-});
+  renderer.setSize(w, h);
+  composer.setSize(w, h);
+}
+function requestResize() {
+  if (!resizePending) {
+    resizePending = true;
+    requestAnimationFrame(applyResize);
+  }
+}
+window.addEventListener('resize', requestResize);
+window.addEventListener('orientationchange', () => setTimeout(requestResize, 250));
+if (window.visualViewport) {
+  // fires when the visual viewport changes (toolbar collapse, pinch)
+  window.visualViewport.addEventListener('resize', requestResize);
+}
+if (window.ResizeObserver) {
+  // #app is position:fixed inset:0 — its box tracks the layout viewport,
+  // so this fires exactly when the canvas target size changes
+  new ResizeObserver(requestResize).observe(container);
+}
 
 // ---------------------------------------------------------------- HUD: fps, toggles, synth music
 const fpsEl = document.getElementById('fps');
