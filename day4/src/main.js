@@ -35,6 +35,14 @@ const BLOOM_MODE = !IS_MOBILE ? 'full'
 const USE_COMPOSER = BLOOM_MODE !== 'off';
 const BLOOM_SCALE = BLOOM_MODE === 'half' ? 0.5 : 1.0;
 
+// Water tiers. Desktop: full 1024² real-time reflections. Phones: the same
+// Water addon at a 256² reflection RT with coarser ring geometry — the
+// mirror pass re-renders the scene, and at 256² it is fill-cheap, keeping
+// the per-frame budget inside the range b7/b8 proved stable on iPhone.
+// ?water=off falls back to the static glossy ring (guaranteed-stable look).
+const WATER_PARAM = new URLSearchParams(location.search).get('water');
+const USE_WATER_REFLECTION = !IS_MOBILE || WATER_PARAM !== 'off';
+
 const NVIDIA_GREEN = 0x76b900;
 const GOLD = 0xffd166;
 const ISLAND_R = 30;          // island radius
@@ -362,11 +370,8 @@ function makeCandyStripeTexture() {
   island.receiveShadow = true;
   scene.add(island);
 
-  if (IS_MOBILE) {
-    // phones: the Water addon re-renders the ENTIRE scene from a mirrored
-    // camera every frame — the most expensive pass after the main one.
-    // A glossy static ring (env-map reflections) keeps the look for a
-    // fraction of the cost. Blob decals keep the grounding effect.
+  if (!USE_WATER_REFLECTION) {
+    // ?water=off: glossy static ring (the guaranteed-stable b8 look)
     const water = new THREE.Mesh(
       new THREE.RingGeometry(ISLAND_R + 0.6, DOME_R - 1.5, 96, 8),
       new THREE.MeshStandardMaterial({
@@ -378,18 +383,22 @@ function makeCandyStripeTexture() {
     scene.add(water);
     scene.userData.water = null;
   } else {
-    const waterNormals = makeWaterNormals();
-    const water = new Water(new THREE.RingGeometry(ISLAND_R + 0.6, DOME_R - 1.5, 96, 48), {
-      textureWidth: IS_MOBILE ? 512 : 1024,
-      textureHeight: IS_MOBILE ? 512 : 1024,
-      waterNormals,
-      sunDirection: moonLight.position.clone().normalize(),
-      sunColor: 0xd6e4ff,
-      waterColor: 0x10425e,
-      distortionScale: 6.0,
-      alpha: 0.94,
-      fog: true,
-    });
+    // real-time mirror reflections, scaled down on phones (see WATER tiers)
+    const waterNormals = makeWaterNormals(IS_MOBILE ? 256 : 512);
+    const water = new Water(
+      new THREE.RingGeometry(ISLAND_R + 0.6, DOME_R - 1.5, IS_MOBILE ? 48 : 96, IS_MOBILE ? 12 : 48),
+      {
+        textureWidth: IS_MOBILE ? 256 : 1024,
+        textureHeight: IS_MOBILE ? 256 : 1024,
+        waterNormals,
+        sunDirection: moonLight.position.clone().normalize(),
+        sunColor: 0xd6e4ff,
+        waterColor: 0x10425e,
+        distortionScale: 6.0,
+        alpha: 0.94,
+        fog: true,
+      }
+    );
     water.rotation.x = -Math.PI / 2;
     water.position.y = 0.02;
     water.material.uniforms['size'].value = 5.0;
@@ -1895,6 +1904,7 @@ window.__holiday = {
   get musicOn() { return musicOn; },
   get autoRotate() { return controls.autoRotate; },
   get santa() { return santa; },
+  get scene() { return scene; },
   controls,
 };
 

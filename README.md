@@ -86,6 +86,7 @@ cd day1 && python3 -m http.server 8080   # then open http://127.0.0.1:8080/
 | `?cam=x,y,z[,tx,ty,tz]` | Override camera position and look-at target for screenshots, e.g. `?cam=10,7,16,0,11,0` |
 | `?noaurora=1` | Hide the aurora bands (diagnostic A/B) |
 | `?bloom=full` / `?bloom=off` | Mobile bloom A/B: force the full-resolution glow chain, or disable bloom entirely (lite) |
+| `?water=off` | Phones: drop real-time water reflections for the static glossy ring |
 
 ## Repository layout
 
@@ -120,15 +121,16 @@ One folder per day of work — older versions are **never** removed:
 ## Mobile
 
 Phones (coarse pointer or mobile UA) automatically get a **lite render path**:
-pixel ratio 1.0, MSAA off, no shadow-map pass (the blob contact-shadow decals
-remain, so grounding is kept), and a static glossy water ring instead of
-real-time reflections (the `Water` addon re-renders the whole scene from a
-mirrored camera every frame). Every scene element stays — tree, train, Santa,
-aurora, snow, fireworks.
+pixel ratio 1.0, MSAA off, and no shadow-map pass (the blob contact-shadow
+decals remain, so grounding is kept). Every scene element stays — tree,
+train, Santa, aurora, snow, fireworks.
 
 **Bloom on phones runs at half resolution by default** — the blur mips cost
 ~¼ of the pixels, so the glow stays (softer/dreamier) while the per-frame GPU
-cost stays inside the stable budget.
+cost stays inside the stable budget. **Water keeps its real-time mirror
+reflections at a 256² reflection RT** with coarser ring geometry — the mirror
+pass re-renders the scene, and at 256² it stays fill-cheap. `?water=off`
+falls back to the static glossy ring.
 
 Why all this: iOS Safari's compositor was observed dropping pure-black tile
 bands over the canvas for a few frames during camera movement on this scene
