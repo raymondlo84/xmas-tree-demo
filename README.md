@@ -49,11 +49,14 @@ gold-trimmed wooden base.
 ```bash
 git clone https://github.com/raymondlo84/xmas-tree-demo.git
 cd xmas-tree-demo
-python3 -m http.server 8471
+python3 serve.py          # no-cache server (recommended); or: python3 -m http.server 8471
 ```
 
 Open <http://127.0.0.1:8471/> — the root `index.html` symlinks through
-`latest`, so you always get the newest day.
+`latest`, so you always get the newest day. Prefer `serve.py`: it sends
+`Cache-Control: no-store`, so a browser can never test stale code after a
+push (plain `http.server` sends no cache headers — iOS Safari can keep
+holding old ES modules and make a fix look ineffective).
 
 > Don't open `index.html` with `file://` — the ES-module import map and the
 > SVG logo fetch need HTTP. Any static server works
@@ -95,6 +98,7 @@ cd day1 && python3 -m http.server 8080   # then open http://127.0.0.1:8080/
 ├── screenshots/           # README gallery captures
 ├── new-version.sh         # creates the next day folder, stamps VERSION,
 │                          #   repoints latest (idempotent per day)
+├── serve.py               # no-cache static server (recommended way to run)
 └── node_modules/three     # vendored three.js r169 (offline-capable)
 ```
 
