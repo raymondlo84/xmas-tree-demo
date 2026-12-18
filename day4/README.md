@@ -139,10 +139,11 @@ Why all this: iOS Safari's compositor was observed dropping pure-black tile
 bands over the canvas for a few frames during camera movement on this scene
 (a WebKit presentation bug that reproduces on all day versions, device depth
 24-bit). Cutting the per-frame GPU cost closed the race window — confirmed
-fixed by the user on iPhone with build b7 (bloom off). Build b8 restores the
-glow at half resolution; if that ever flickers again, `?bloom=off` is the
-proven-stable fallback and `?bloom=full` re-enables the heavy chain for
-comparison.
+fixed by the user on iPhone with build b7 (bloom off). Builds b8–b11 restored
+the glow in stages (currently three-quarter resolution by default, with 4×
+MSAA and real-time water) — all confirmed flicker-free on the user's iPhone.
+If flicker ever returns, `?bloom=off` is the proven-stable fallback and
+`?bloom=full` re-enables the heavy chain for comparison.
 
 ## Troubleshooting
 
