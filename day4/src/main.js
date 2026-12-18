@@ -23,6 +23,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const IS_MOBILE = window.matchMedia('(pointer: coarse)').matches ||
   /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
+// ?bloom=1 forces the full post-processing chain back on mobile (visual A/B
+// against the lite path). LITE_RENDER = the reduced mobile render path:
+// no composer/bloom, no water reflection pass, no shadow pass, dpr 1.0 —
+// it cuts per-frame GPU cost to a fraction, which is what the iOS
+// presentation bug (pure-black tile bands during camera movement, repro on
+// day3 AND day4) scales with.
+const FORCE_BLOOM = new URLSearchParams(location.search).get('bloom') === '1';
+const LITE_RENDER = IS_MOBILE && !FORCE_BLOOM;
+
 const NVIDIA_GREEN = 0x76b900;
 const GOLD = 0xffd166;
 const ISLAND_R = 30;          // island radius
@@ -47,9 +56,9 @@ function treeRadiusAt(y) {
 // ---------------------------------------------------------------- renderer / scene
 const container = document.getElementById('app');
 const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_MOBILE ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, IS_MOBILE ? (LITE_RENDER ? 1.0 : 1.5) : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !LITE_RENDER; // lite: skip the whole shadow-map pass
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.82;
@@ -350,23 +359,40 @@ function makeCandyStripeTexture() {
   island.receiveShadow = true;
   scene.add(island);
 
-  const waterNormals = makeWaterNormals();
-  const water = new Water(new THREE.RingGeometry(ISLAND_R + 0.6, DOME_R - 1.5, 96, 48), {
-    textureWidth: IS_MOBILE ? 512 : 1024,
-    textureHeight: IS_MOBILE ? 512 : 1024,
-    waterNormals,
-    sunDirection: moonLight.position.clone().normalize(),
-    sunColor: 0xd6e4ff,
-    waterColor: 0x10425e,
-    distortionScale: 6.0,
-    alpha: 0.94,
-    fog: true,
-  });
-  water.rotation.x = -Math.PI / 2;
-  water.position.y = 0.02;
-  water.material.uniforms['size'].value = 5.0;
-  scene.add(water);
-  scene.userData.water = water;
+  if (LITE_RENDER) {
+    // lite: the Water addon re-renders the ENTIRE scene from a mirrored
+    // camera every frame — the most expensive pass after the main one.
+    // A glossy static ring (env-map reflections) keeps the look for a
+    // fraction of the cost. Blob decals keep the grounding effect.
+    const water = new THREE.Mesh(
+      new THREE.RingGeometry(ISLAND_R + 0.6, DOME_R - 1.5, 96, 8),
+      new THREE.MeshStandardMaterial({
+        color: 0x10425e, metalness: 0.95, roughness: 0.12, envMapIntensity: 1.5,
+      })
+    );
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = 0.02;
+    scene.add(water);
+    scene.userData.water = null;
+  } else {
+    const waterNormals = makeWaterNormals();
+    const water = new Water(new THREE.RingGeometry(ISLAND_R + 0.6, DOME_R - 1.5, 96, 48), {
+      textureWidth: IS_MOBILE ? 512 : 1024,
+      textureHeight: IS_MOBILE ? 512 : 1024,
+      waterNormals,
+      sunDirection: moonLight.position.clone().normalize(),
+      sunColor: 0xd6e4ff,
+      waterColor: 0x10425e,
+      distortionScale: 6.0,
+      alpha: 0.94,
+      fog: true,
+    });
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = 0.02;
+    water.material.uniforms['size'].value = 5.0;
+    scene.add(water);
+    scene.userData.water = water;
+  }
 }
 
 // ---------------------------------------------------------------- snow-globe dome
@@ -1696,16 +1722,21 @@ function updateSantaTrail(dt) {
 }
 
 // ---------------------------------------------------------------- post-processing (bloom)
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(
-  new THREE.Vector2(window.innerWidth, window.innerHeight),
-  0.85,  // strength
-  0.6,   // radius
-  0.95   // threshold
-);
-composer.addPass(bloom);
-composer.addPass(new OutputPass());
+// LITE_RENDER (mobile) skips the composer chain entirely — UnrealBloomPass
+// runs several full-resolution passes per frame and is the biggest
+// remaining GPU cost after the main scene render.
+const composer = LITE_RENDER ? null : new EffectComposer(renderer);
+if (composer) {
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight),
+    0.85,  // strength
+    0.6,   // radius
+    0.95   // threshold
+  );
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+}
 
 // ---------------------------------------------------------------- resize
 // iOS Safari changes the layout/visual viewport when toolbars collapse, on
@@ -1727,7 +1758,7 @@ function applyResize() {
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
-  composer.setSize(w, h);
+  if (composer) composer.setSize(w, h);
 }
 function requestResize() {
   if (!resizePending) {
@@ -1943,7 +1974,8 @@ function animate() {
     L.mat.color.multiplyScalar(1.9 + Math.sin(elapsed * 3 * L.speed + L.phase) * 0.8);
   });
 
-  composer.render();
+  if (composer) composer.render();
+  else renderer.render(scene, camera);
 
   if (!started) {
     started = true;
