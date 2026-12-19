@@ -12,8 +12,8 @@ gold-trimmed wooden base.
 |---|---|
 | ![Tree ornaments](screenshots/02-tree-ornaments.png) | ![Gift train](screenshots/03-gift-train.png) |
 | ![Water ripples](screenshots/04-water-ripples.png) | ![NVIDIA logo](screenshots/05-nvidia-logo.png) |
-| ![Snowman village](screenshots/06-snowman-village.png) | |
-| ![Santa's sleigh](screenshots/07-santa-sleigh.png) | ![Aurora borealis](screenshots/08-aurora.png) |
+| ![Snowman village](screenshots/06-snowman-village.png) | ![Santa's sleigh](screenshots/07-santa-sleigh.png) |
+| ![Aurora borealis](screenshots/08-aurora.png) | ![Snow-globe dome](screenshots/09-snow-globe-dome.png) |
 
 ## What's in the scene
 
