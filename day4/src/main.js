@@ -446,7 +446,12 @@ function makeCandyStripeTexture() {
       varying vec3 vW;
       void main() {
         vec3 V = normalize(cameraPosition - vW);
-        float f = pow(1.0 - abs(dot(normalize(vN), V)), 2.6);
+        // NaN guard: dot(normalize,normalize) can round to just over 1.0 on
+        // GPUs with fast-math rsq normalization (common on mobile), making the
+        // pow base negative. pow(negative, 2.6) is undefined -> NaN -> the black
+        // patches that flicker in/out while zooming (verified: pow(-1e-7,2.6)=NaN
+        // on this renderer). Clamp the base to [0,1] so pow is always defined.
+        float f = pow(clamp(1.0 - abs(dot(normalize(vN), V)), 0.0, 1.0), 2.6);
         float a = 0.02 + f * 0.42;
         vec3 col = uColor * (0.25 + f * 0.6);
         gl_FragColor = vec4(col, a);
