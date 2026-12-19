@@ -595,28 +595,53 @@ addBlob(tree, SHADOW_DIR.x * 2.6, ISLAND_TOP + 0.06, SHADOW_DIR.z * 2.6, 17, 0.8
     tree.add(cone);
   }
 
-  // shiny reflective ornaments on a spiral
+  // shiny reflective ornaments, distributed at UNIFORM arc-length spacing along
+  // a spiral. The old constant-angle-step spiral packed balls at the narrow top
+  // (consecutive spacing fell to ~0.17 vs a 0.84 diameter -> overlapping
+  // clusters + "touching pairs" from the i%2 angle offset) while leaving the
+  // wide base sparse (up to ~6.3 apart). Resampling by arc length gives every
+  // ball the same breathing room no matter how narrow the tree is at that height.
   const ornGeo = new THREE.SphereGeometry(0.42, 24, 20);
   const capGeo = new THREE.CylinderGeometry(0.1, 0.13, 0.18, 10);
   const capMat = new THREE.MeshStandardMaterial({ color: 0xd9b45a, metalness: 1, roughness: 0.25 });
   const ornColors = [0xd22b3a, GOLD, 0xc0c8d8, 0x2f6fd8, 0x2fae5e, 0xb44ae0, 0xff7a29];
-  const ORN = 110;
-  for (let i = 0; i < ORN; i++) {
-    const t = i / ORN;
+  const ORN_TURNS = 6.5;
+  const ORN_SPACING = 1.8;   // target center-to-center distance (ball diameter 0.84)
+  // dense spiral path (no pair offset — uniform resampling handles spacing)
+  const ornPts = [];
+  const ORN_SAMPLES = 600;
+  for (let i = 0; i <= ORN_SAMPLES; i++) {
+    const t = i / ORN_SAMPLES;
     const y = TREE_BASE_Y + 3.2 + t * (TREE_HEIGHT - 4.6);
-    const a = t * Math.PI * 2 * 7.5 + (i % 2) * 0.5;
+    const a = t * Math.PI * 2 * ORN_TURNS;
     const r = treeRadiusAt(y) + 0.18;
+    ornPts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+  }
+  // cumulative arc length along the spiral
+  const ornCum = [0];
+  for (let i = 1; i < ornPts.length; i++) {
+    ornCum.push(ornCum[i - 1] + ornPts[i].distanceTo(ornPts[i - 1]));
+  }
+  const ornLen = ornCum[ornCum.length - 1];
+  const ORN = Math.max(10, Math.round(ornLen / ORN_SPACING));
+  let ornSeg = 0;
+  for (let i = 0; i < ORN; i++) {
+    const target = (i / (ORN - 1)) * ornLen;   // uniform arc-length positions
+    while (ornSeg < ornCum.length - 2 && ornCum[ornSeg + 1] < target) ornSeg++;
+    const span = ornCum[ornSeg + 1] - ornCum[ornSeg];
+    const f = span > 0 ? (target - ornCum[ornSeg]) / span : 0;
+    const p = ornPts[ornSeg].clone().lerp(ornPts[ornSeg + 1], f);
     const color = pick(ornColors);
     const mat = new THREE.MeshPhysicalMaterial({
       color, metalness: 1.0, roughness: rand(0.04, 0.16),
       clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6,
     });
     const orb = new THREE.Mesh(ornGeo, mat);
-    orb.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+    orb.position.copy(p);
     orb.castShadow = true;
     tree.add(orb);
     const cap = new THREE.Mesh(capGeo, capMat);
-    cap.position.set(Math.cos(a) * r, y + 0.46, Math.sin(a) * r);
+    cap.position.set(p.x, p.y + 0.46, p.z);
     tree.add(cap);
   }
 
