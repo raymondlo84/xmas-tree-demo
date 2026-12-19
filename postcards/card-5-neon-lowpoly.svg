@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NVIDIA Holiday Express — CES postcard, Card 5: Neon Low-Poly.
+     6x4in (152.4x101.6mm) default, viewBox scales to any print size.
+     Self-contained: no external fonts/images; safe font stacks only.
+     Neon glow = layered strokes (print-safe, no filters). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="152.4mm" height="101.6mm" viewBox="0 0 1524 1016">
+  <title>NVIDIA Holiday Express — Neon Low-Poly</title>
+  <desc>Synthwave postcard: faceted neon tree on a perspective grid, line-art snowflakes, glowing type and a LIVE DEMO neon sign.</desc>
+
+  <defs>
+    <radialGradient id="treeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#76b900" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#76b900" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starGlow5" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fde047" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="neonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="horizGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="horizFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <g id="flake" fill="none" stroke-width="2.5" stroke-linecap="round">
+      <line x1="0" y1="-42" x2="0" y2="42"/>
+      <line x1="0" y1="-42" x2="0" y2="42" transform="rotate(60)"/>
+      <line x1="0" y1="-42" x2="0" y2="42" transform="rotate(120)"/>
+      <path d="M -6 -27 L 0 -21 L 6 -27"/>
+      <path d="M -6 -27 L 0 -21 L 6 -27" transform="rotate(60)"/>
+      <path d="M -6 -27 L 0 -21 L 6 -27" transform="rotate(120)"/>
+      <path d="M -6 -27 L 0 -21 L 6 -27" transform="rotate(180)"/>
+      <path d="M -6 -27 L 0 -21 L 6 -27" transform="rotate(240)"/>
+      <path d="M -6 -27 L 0 -21 L 6 -27" transform="rotate(300)"/>
+    </g>
+  </defs>
+
+  <rect width="1524" height="1016" fill="#050508"/>
+  <circle cx="480" cy="480" r="460" fill="url(#treeGlow)"/>
+
+  <!-- perspective grid -->
+  <g stroke="#6d28d9" stroke-width="1.5" opacity="0.35">
+    <line x1="762" y1="600" x2="-500" y2="1016"/>
+    <line x1="762" y1="600" x2="-160" y2="1016"/>
+    <line x1="762" y1="600" x2="180" y2="1016"/>
+    <line x1="762" y1="600" x2="470" y2="1016"/>
+    <line x1="762" y1="600" x2="762" y2="1016"/>
+    <line x1="762" y1="600" x2="1054" y2="1016"/>
+    <line x1="762" y1="600" x2="1344" y2="1016"/>
+    <line x1="762" y1="600" x2="1684" y2="1016"/>
+    <line x1="762" y1="600" x2="2024" y2="1016"/>
+  </g>
+  <g stroke="#0891b2" stroke-width="1.5" opacity="0.3">
+    <line x1="0" y1="632" x2="1524" y2="632"/>
+    <line x1="0" y1="668" x2="1524" y2="668"/>
+    <line x1="0" y1="712" x2="1524" y2="712"/>
+    <line x1="0" y1="766" x2="1524" y2="766"/>
+    <line x1="0" y1="832" x2="1524" y2="832"/>
+    <line x1="0" y1="912" x2="1524" y2="912"/>
+    <line x1="0" y1="1004" x2="1524" y2="1004"/>
+  </g>
+  <rect x="0" y="576" width="1524" height="24" fill="url(#horizFade)"/>
+  <line x1="0" y1="600" x2="1524" y2="600" stroke="url(#horizGrad)" stroke-width="3"/>
+
+  <!-- snowflakes -->
+  <use href="#flake" transform="translate(980 200)" stroke="#67e8f9" opacity="0.7"/>
+  <use href="#flake" transform="translate(1240 290) scale(0.62)" stroke="#f0abfc" opacity="0.65"/>
+
+  <!-- low-poly tree: glow layer, then fills, then crisp edges -->
+  <g fill="none" stroke="#34d399" stroke-width="8" opacity="0.22">
+    <polygon points="480,170 425,310 535,310"/>
+    <polygon points="480,260 360,450 480,450"/>
+    <polygon points="480,260 600,450 480,450"/>
+    <polygon points="480,380 310,600 480,600"/>
+    <polygon points="480,380 650,600 480,600"/>
+    <polygon points="480,500 270,760 480,760"/>
+    <polygon points="480,500 690,760 480,760"/>
+  </g>
+  <g>
+    <polygon points="480,170 425,310 535,310" fill="#4ade80"/>
+    <polygon points="480,260 360,450 480,450" fill="#22c55e"/>
+    <polygon points="480,260 600,450 480,450" fill="#16a34a"/>
+    <polygon points="520,330 600,450 520,450" fill="#22d3ee" opacity="0.55"/>
+    <polygon points="480,380 310,600 480,600" fill="#15803d"/>
+    <polygon points="420,480 350,600 420,600" fill="#d946ef" opacity="0.5"/>
+    <polygon points="480,380 650,600 480,600" fill="#166534"/>
+    <polygon points="480,500 270,760 480,760" fill="#76b900"/>
+    <polygon points="480,500 690,760 480,760" fill="#65a30d"/>
+  </g>
+  <g fill="none" stroke="#a7f3d0" stroke-width="2">
+    <polygon points="480,170 425,310 535,310"/>
+    <polygon points="480,260 360,450 480,450"/>
+    <polygon points="480,260 600,450 480,450"/>
+    <polygon points="480,380 310,600 480,600"/>
+    <polygon points="480,380 650,600 480,600"/>
+    <polygon points="480,500 270,760 480,760"/>
+    <polygon points="480,500 690,760 480,760"/>
+  </g>
+  <!-- trunk + base -->
+  <rect x="462" y="760" width="36" height="44" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
+  <line x1="400" y1="808" x2="560" y2="808" stroke="#34d399" stroke-width="8" opacity="0.25"/>
+  <line x1="400" y1="808" x2="560" y2="808" stroke="#a7f3d0" stroke-width="3"/>
+
+  <!-- neon star -->
+  <circle cx="480" cy="140" r="48" fill="url(#starGlow5)"/>
+  <path d="M 480 104 L 491 129 L 516 140 L 491 151 L 480 176 L 469 151 L 444 140 L 469 129 Z"
+        fill="none" stroke="#fde047" stroke-width="8" opacity="0.35"/>
+  <path d="M 480 104 L 491 129 L 516 140 L 491 151 L 480 176 L 469 151 L 444 140 L 469 129 Z"
+        fill="#fef9c3"/>
+
+  <!-- typography -->
+  <g font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-style="italic" font-size="104" letter-spacing="2">
+    <text x="830" y="430" fill="none" stroke="#16a34a" stroke-width="14" opacity="0.28">HOLIDAY</text>
+    <text x="830" y="430" fill="none" stroke="#4ade80" stroke-width="6" opacity="0.5">HOLIDAY</text>
+    <text x="830" y="430" fill="url(#neonGrad)">HOLIDAY</text>
+    <text x="830" y="548" fill="none" stroke="#16a34a" stroke-width="14" opacity="0.28">EXPRESS</text>
+    <text x="830" y="548" fill="none" stroke="#4ade80" stroke-width="6" opacity="0.5">EXPRESS</text>
+    <text x="830" y="548" fill="#f0fdf4">EXPRESS</text>
+  </g>
+  <text x="832" y="624" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="30"
+        letter-spacing="6" fill="#67e8f9">REAL-TIME. REAL MAGIC.</text>
+
+  <!-- neon sign -->
+  <rect x="1140" y="84" width="320" height="92" rx="46" fill="none" stroke="#ec4899" stroke-width="10" opacity="0.3"/>
+  <rect x="1140" y="84" width="320" height="92" rx="46" fill="none" stroke="#f472b6" stroke-width="3"/>
+  <polygon points="1176,116 1176,144 1200,130" fill="#f472b6"/>
+  <text x="1320" y="140" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold"
+        font-size="26" letter-spacing="2" fill="#fbcfe8">LIVE DEMO</text>
+  <text x="1300" y="166" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17"
+        letter-spacing="4" fill="#f9a8d4">CES 2027</text>
+
+  <text x="80" y="968" font-family="'Courier New', Courier, monospace" font-size="22"
+        fill="#9ca3af">webgl snow globe · three.js r169 · github.com/raymondlo84/xmas-tree-demo</text>
+  <text x="1444" y="968" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="20"
+        fill="#4b5563">0 BUILD STEPS · 100% WEBGL</text>
+</svg>

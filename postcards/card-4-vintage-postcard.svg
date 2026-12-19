@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NVIDIA Holiday Express — CES postcard, Card 4: Vintage Postcard.
+     6x4in (152.4x101.6mm) default, viewBox scales to any print size.
+     Self-contained: no external fonts/images; safe font stacks only. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="152.4mm" height="101.6mm" viewBox="0 0 1524 1016">
+  <title>NVIDIA Holiday Express — Vintage Postcard</title>
+  <desc>Mid-century style postcard: cream paper, flat retro illustration of tree, snowman and candy cane, postage stamp and CES postmark, handwritten-style message.</desc>
+
+  <rect width="1524" height="1016" fill="#f3ead5"/>
+  <!-- paper speckles -->
+  <g fill="#ddd0b0" opacity="0.6">
+    <circle cx="180" cy="140" r="2"/><circle cx="420" cy="90" r="1.6"/><circle cx="760" cy="120" r="2.2"/>
+    <circle cx="1080" cy="340" r="1.8"/><circle cx="300" cy="420" r="1.6"/><circle cx="120" cy="700" r="2"/>
+    <circle cx="1400" cy="620" r="1.8"/><circle cx="1300" cy="880" r="2"/><circle cx="620" cy="950" r="1.6"/>
+    <circle cx="900" cy="380" r="1.5"/><circle cx="240" cy="880" r="1.8"/><circle cx="1450" cy="160" r="1.6"/>
+    <circle cx="700" cy="300" r="1.4"/><circle cx="1150" cy="700" r="1.5"/><circle cx="480" cy="760" r="1.4"/>
+  </g>
+
+  <!-- frame -->
+  <rect x="40" y="40" width="1444" height="936" rx="18" fill="none" stroke="#b3543f" stroke-width="5"/>
+  <rect x="62" y="62" width="1400" height="892" rx="10" fill="none" stroke="#b3543f" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- POST CARD chip -->
+  <rect x="92" y="92" width="190" height="54" rx="6" fill="none" stroke="#2c3e50" stroke-width="2"/>
+  <text x="187" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold"
+        font-size="24" letter-spacing="4" fill="#2c3e50">POST CARD</text>
+
+  <!-- stamp -->
+  <g>
+    <rect x="1230" y="85" width="190" height="205" fill="#fdf8ec" stroke="#2c3e50" stroke-width="2"/>
+    <rect x="1230" y="85" width="190" height="205" fill="none" stroke="#f3ead5" stroke-width="7" stroke-dasharray="1.8 9.7"/>
+    <text x="1325" y="127" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold"
+          font-size="22" fill="#2c3e50">WEBGL</text>
+    <polygon points="1325,140 1295,190 1355,190" fill="#3f6b4e"/>
+    <polygon points="1325,165 1288,225 1362,225" fill="#4a7c59"/>
+    <rect x="1318" y="225" width="14" height="16" fill="#6b4a2f"/>
+    <circle cx="1325" cy="133" r="4" fill="#d9a441"/>
+    <text x="1325" y="268" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16"
+          fill="#b3543f">r169 · 60 FPS</text>
+  </g>
+  <!-- postmark -->
+  <g opacity="0.75" transform="rotate(-8 1190 255)">
+    <circle cx="1190" cy="255" r="62" fill="none" stroke="#2c3e50" stroke-width="2.5"/>
+    <circle cx="1190" cy="255" r="48" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <text x="1190" y="248" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold"
+          font-size="18" fill="#2c3e50">CES 2027</text>
+    <text x="1190" y="272" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16"
+          fill="#2c3e50">JAN 05</text>
+    <text x="1190" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11"
+          letter-spacing="1" fill="#2c3e50">LAS VEGAS</text>
+    <g fill="none" stroke="#2c3e50" stroke-width="2" opacity="0.6">
+      <path d="M 1060 235 q 15 -8 30 0 q 15 8 30 0 q 15 -8 30 0"/>
+      <path d="M 1060 258 q 15 -8 30 0 q 15 8 30 0 q 15 -8 30 0"/>
+      <path d="M 1060 281 q 15 -8 30 0 q 15 8 30 0 q 15 -8 30 0"/>
+    </g>
+  </g>
+
+  <!-- header -->
+  <text x="762" y="228" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold"
+        font-size="62" letter-spacing="3" fill="#2c3e50">SEASON'S GREETINGS</text>
+  <text x="762" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
+        font-size="46" fill="#b3543f">from the GPU</text>
+
+  <!-- illustration -->
+  <ellipse cx="762" cy="648" rx="540" ry="26" fill="#e6dcc2"/>
+
+  <!-- tree -->
+  <g>
+    <rect x="528" y="586" width="24" height="44" fill="#6b4a2f"/>
+    <polygon points="540,506 434,624 646,624" fill="#3f6b4e"/>
+    <polygon points="540,448 448,566 632,566" fill="#4a7c59"/>
+    <polygon points="540,392 462,500 618,500" fill="#57905f"/>
+    <path d="M 540 364 L 546 378 L 560 384 L 546 390 L 540 404 L 534 390 L 520 384 L 534 378 Z" fill="#d9a441"/>
+    <circle cx="500" cy="590" r="9" fill="#b3543f"/><circle cx="580" cy="596" r="9" fill="#d9a441"/>
+    <circle cx="478" cy="540" r="8" fill="#2c3e50"/><circle cx="596" cy="544" r="8" fill="#b3543f"/>
+    <circle cx="540" cy="520" r="8" fill="#d9a441"/><circle cx="510" cy="470" r="7" fill="#b3543f"/>
+    <circle cx="566" cy="474" r="7" fill="#2c3e50"/>
+  </g>
+
+  <!-- snowman -->
+  <g>
+    <line x1="812" y1="548" x2="782" y2="528" stroke="#6b4a2f" stroke-width="3"/>
+    <line x1="782" y1="528" x2="774" y2="516" stroke="#6b4a2f" stroke-width="2.5"/>
+    <line x1="888" y1="548" x2="918" y2="528" stroke="#6b4a2f" stroke-width="3"/>
+    <line x1="918" y1="528" x2="926" y2="516" stroke="#6b4a2f" stroke-width="2.5"/>
+    <circle cx="850" cy="600" r="40" fill="#fdf8ec" stroke="#2c3e50" stroke-width="2.5"/>
+    <circle cx="850" cy="545" r="29" fill="#fdf8ec" stroke="#2c3e50" stroke-width="2.5"/>
+    <circle cx="850" cy="502" r="21" fill="#fdf8ec" stroke="#2c3e50" stroke-width="2.5"/>
+    <rect x="832" y="470" width="36" height="8" fill="#2c3e50"/>
+    <rect x="838" y="448" width="24" height="24" fill="#2c3e50"/>
+    <circle cx="843" cy="497" r="2.5" fill="#2c3e50"/><circle cx="857" cy="497" r="2.5" fill="#2c3e50"/>
+    <polygon points="850,505 872,509 850,513" fill="#d97b2f"/>
+    <circle cx="850" cy="540" r="3" fill="#2c3e50"/><circle cx="850" cy="556" r="3" fill="#2c3e50"/>
+    <path d="M 828 522 q 22 12 44 0 l 4 14 q -26 12 -52 0 Z" fill="#b3543f"/>
+  </g>
+
+  <!-- candy cane (white base + red dash stripes) -->
+  <path d="M 1030 648 L 1030 520 A 26 26 0 0 1 1082 520 L 1082 545" fill="none"
+        stroke="#fdf8ec" stroke-width="15" stroke-linecap="round"/>
+  <path d="M 1030 648 L 1030 520 A 26 26 0 0 1 1082 520 L 1082 545" fill="none"
+        stroke="#b3543f" stroke-width="15" stroke-dasharray="13 17"/>
+
+  <!-- gifts -->
+  <rect x="430" y="600" width="44" height="34" fill="#b3543f"/>
+  <line x1="452" y1="600" x2="452" y2="634" stroke="#d9a441" stroke-width="4"/>
+  <rect x="640" y="608" width="38" height="28" fill="#2c3e50"/>
+  <line x1="659" y1="608" x2="659" y2="636" stroke="#d9a441" stroke-width="4"/>
+
+  <!-- snow + sparkles -->
+  <g fill="#b8c9d9" opacity="0.9">
+    <circle cx="400" cy="380" r="3"/><circle cx="470" cy="350" r="2.5"/><circle cx="640" cy="360" r="3"/>
+    <circle cx="720" cy="420" r="2.5"/><circle cx="800" cy="370" r="3"/><circle cx="900" cy="400" r="2.5"/>
+    <circle cx="980" cy="360" r="3"/><circle cx="1060" cy="420" r="2.5"/><circle cx="1140" cy="380" r="3"/>
+    <circle cx="360" cy="480" r="2.5"/><circle cx="680" cy="500" r="3"/><circle cx="760" cy="560" r="2.5"/>
+    <circle cx="950" cy="520" r="3"/><circle cx="1120" cy="500" r="2.5"/><circle cx="1180" cy="560" r="3"/>
+    <circle cx="440" cy="560" r="2.5"/><circle cx="560" cy="620" r="3"/><circle cx="920" cy="620" r="2.5"/>
+  </g>
+  <g fill="#d9a441">
+    <path d="M 700 368 L 704 378 L 714 382 L 704 386 L 700 396 L 696 386 L 686 382 L 696 378 Z"/>
+    <path d="M 960 408 L 964 418 L 974 422 L 964 426 L 960 436 L 956 426 L 946 422 L 956 418 Z"/>
+    <path d="M 430 410 L 434 420 L 444 424 L 434 428 L 430 438 L 426 428 L 416 424 L 426 420 Z"/>
+  </g>
+
+  <!-- message -->
+  <line x1="240" y1="706" x2="1284" y2="706" stroke="#b3543f" stroke-width="1.5"/>
+  <polygon points="762,698 770,706 762,714 754,706" fill="#b3543f"/>
+  <text x="762" y="766" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
+        font-size="30" fill="#2c3e50">Warmest wishes from the render loop —</text>
+  <text x="762" y="810" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
+        font-size="30" fill="#2c3e50">may your frames be smooth and your holidays bright.</text>
+  <text x="762" y="862" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
+        font-size="28" fill="#b3543f">— raymondlo84</text>
+
+  <text x="762" y="940" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19"
+        letter-spacing="1" fill="#6b5d45">github.com/raymondlo84/xmas-tree-demo · three.js r169 · rendered live in WebGL</text>
+</svg>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NVIDIA Holiday Express — CES postcard, Card 2: Blueprint Spec Plate.
+     6x4in (152.4x101.6mm) default, viewBox scales to any print size.
+     Self-contained: no external fonts/images; safe font stacks only. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="152.4mm" height="101.6mm" viewBox="0 0 1524 1016">
+  <title>NVIDIA Holiday Express — Blueprint Spec Plate</title>
+  <desc>Engineering-drawing style postcard: wireframe tree with dimension lines, feature tags, spec table and title block.</desc>
+
+  <defs>
+    <pattern id="grid40" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#16324f" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="grid200" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#1d4066" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1524" height="1016" fill="#0a1626"/>
+  <rect width="1524" height="1016" fill="url(#grid40)"/>
+  <rect width="1524" height="1016" fill="url(#grid200)"/>
+
+  <!-- sheet frame -->
+  <rect x="30" y="30" width="1464" height="956" fill="none" stroke="#cfe3f5" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="45" y="45" width="1434" height="926" fill="none" stroke="#cfe3f5" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- registration marks -->
+  <g stroke="#5f88a8" stroke-width="1.5">
+    <line x1="52" y1="60" x2="68" y2="60"/><line x1="60" y1="52" x2="60" y2="68"/>
+    <line x1="1456" y1="60" x2="1472" y2="60"/><line x1="1464" y1="52" x2="1464" y2="68"/>
+    <line x1="52" y1="956" x2="68" y2="956"/><line x1="60" y1="948" x2="60" y2="964"/>
+    <line x1="1456" y1="956" x2="1472" y2="956"/><line x1="1464" y1="948" x2="1464" y2="964"/>
+  </g>
+
+  <!-- title -->
+  <text x="80" y="112" font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="44"
+        letter-spacing="2" fill="#e8f2fb">NVIDIA HOLIDAY EXPRESS</text>
+  <text x="80" y="152" font-family="'Courier New', Courier, monospace" font-size="22"
+        fill="#7fb3d9">REAL-TIME WEBGL SNOW GLOBE — TECHNICAL PLATE</text>
+  <rect x="80" y="170" width="290" height="34" rx="4" fill="#76b900" fill-opacity="0.12" stroke="#76b900" stroke-width="1.5"/>
+  <text x="94" y="194" font-family="'Courier New', Courier, monospace" font-size="18" letter-spacing="1"
+        fill="#9ee65c">CES 2027 · DEMO PLATE 01</text>
+
+  <!-- ============ WIREFRAME TREE ============ -->
+  <g fill="none">
+    <!-- dome arc -->
+    <path d="M 100 640 A 380 460 0 0 1 820 640" stroke="#a78bfa" stroke-width="2" stroke-dasharray="10 8" opacity="0.55"/>
+    <!-- ground + hatch -->
+    <line x1="140" y1="800" x2="780" y2="800" stroke="#7fb3d9" stroke-width="2.5"/>
+    <g stroke="#4a7396" stroke-width="1.5">
+      <line x1="160" y1="800" x2="146" y2="816"/><line x1="210" y1="800" x2="196" y2="816"/>
+      <line x1="260" y1="800" x2="246" y2="816"/><line x1="310" y1="800" x2="296" y2="816"/>
+      <line x1="360" y1="800" x2="346" y2="816"/><line x1="410" y1="800" x2="396" y2="816"/>
+      <line x1="460" y1="800" x2="446" y2="816"/><line x1="510" y1="800" x2="496" y2="816"/>
+      <line x1="560" y1="800" x2="546" y2="816"/><line x1="610" y1="800" x2="596" y2="816"/>
+      <line x1="660" y1="800" x2="646" y2="816"/><line x1="710" y1="800" x2="696" y2="816"/>
+      <line x1="760" y1="800" x2="746" y2="816"/>
+    </g>
+    <!-- water ring -->
+    <ellipse cx="460" cy="795" rx="300" ry="30" stroke="#4cc9f0" stroke-width="2" opacity="0.8"/>
+    <!-- foliage tiers -->
+    <polygon points="460,590 270,770 650,770" stroke="#7dd3fc" stroke-width="2.5"/>
+    <polygon points="460,490 290,710 630,710" stroke="#7dd3fc" stroke-width="2.5"/>
+    <polygon points="460,370 320,570 600,570" stroke="#7dd3fc" stroke-width="2.5"/>
+    <polygon points="460,250 350,430 570,430" stroke="#7dd3fc" stroke-width="2.5"/>
+    <!-- trunk -->
+    <rect x="440" y="770" width="40" height="30" stroke="#7dd3fc" stroke-width="2.5"/>
+    <!-- star -->
+    <path d="M 460 190 L 468 210 L 488 218 L 468 226 L 460 246 L 452 226 L 432 218 L 452 210 Z"
+          stroke="#ffd166" stroke-width="2.5"/>
+    <!-- ornaments -->
+    <g stroke="#ffd166" stroke-width="2">
+      <circle cx="410" cy="398" r="9"/><circle cx="515" cy="392" r="9"/>
+      <circle cx="368" cy="540" r="9"/><circle cx="462" cy="522" r="9"/><circle cx="552" cy="548" r="9"/>
+      <circle cx="338" cy="688" r="9"/><circle cx="462" cy="662" r="9"/><circle cx="582" cy="688" r="9"/>
+    </g>
+    <!-- helix dotted curve -->
+    <path d="M 380 700 C 460 660, 540 620, 460 580 C 380 540, 380 500, 460 460 C 540 420, 520 380, 460 340"
+          stroke="#ffd166" stroke-width="2.5" stroke-dasharray="2 10" opacity="0.8"/>
+    <!-- santa path + glyph -->
+    <path d="M 620 260 Q 700 210 790 240" stroke="#f472b6" stroke-width="2" stroke-dasharray="6 6" opacity="0.8"/>
+    <g fill="#f472b6">
+      <rect x="682" y="222" width="26" height="10" rx="2"/>
+      <line x1="678" y1="238" x2="712" y2="238" stroke="#f472b6" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <!-- feature tags -->
+  <g font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="16" fill="#ffd166">
+    <line x1="482" y1="212" x2="540" y2="204" stroke="#5f88a8" stroke-width="1.2"/>
+    <text x="547" y="210">STAR</text>
+    <line x1="505" y1="468" x2="556" y2="455" stroke="#5f88a8" stroke-width="1.2"/>
+    <text x="563" y="461">HELIX</text>
+    <line x1="592" y1="545" x2="644" y2="534" stroke="#5f88a8" stroke-width="1.2"/>
+    <text x="651" y="540">ORNAMENTS</text>
+    <line x1="705" y1="792" x2="742" y2="779" stroke="#5f88a8" stroke-width="1.2"/>
+    <text x="749" y="785">WATER</text>
+    <line x1="716" y1="238" x2="752" y2="228" stroke="#5f88a8" stroke-width="1.2"/>
+    <text x="759" y="234">SANTA</text>
+  </g>
+
+  <!-- dimension: height -->
+  <g stroke="#9fb8cc" stroke-width="1.5">
+    <line x1="200" y1="190" x2="200" y2="800"/>
+    <line x1="188" y1="190" x2="212" y2="190"/>
+    <line x1="188" y1="800" x2="212" y2="800"/>
+  </g>
+  <text x="182" y="500" transform="rotate(-90 182 500)" text-anchor="middle"
+        font-family="'Courier New', Courier, monospace" font-size="18" fill="#cfe3f5">H ≈ 22.4 u</text>
+  <!-- dimension: width -->
+  <g stroke="#9fb8cc" stroke-width="1.5">
+    <line x1="265" y1="850" x2="655" y2="850"/>
+    <line x1="265" y1="838" x2="265" y2="862"/>
+    <line x1="655" y1="838" x2="655" y2="862"/>
+  </g>
+  <text x="460" y="884" text-anchor="middle" font-family="'Courier New', Courier, monospace"
+        font-size="18" fill="#cfe3f5">Ø ≈ 15.4 u</text>
+
+  <!-- ============ KEY / LEGEND ============ -->
+  <rect x="80" y="826" width="540" height="120" rx="4" fill="#0a1626" fill-opacity="0.75" stroke="#5f88a8" stroke-width="1.5"/>
+  <text x="100" y="854" font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="16"
+        letter-spacing="3" fill="#9fb8cc">KEY</text>
+  <g fill="none" stroke-width="2">
+    <path d="M 100 873 L 103 878 L 108 880 L 103 882 L 100 887 L 97 882 L 92 880 L 97 878 Z" fill="#ffd166" stroke="none"/>
+    <path d="M 92 901 C 96 895, 104 907, 108 901" stroke="#ffd166"/>
+    <circle cx="100" cy="929" r="6" stroke="#ffd166"/>
+    <path d="M 360 883 A 8 8 0 0 1 376 883" stroke="#4cc9f0"/>
+    <line x1="360" y1="901" x2="376" y2="901" stroke="#f472b6" stroke-dasharray="4 3"/>
+    <path d="M 360 933 A 8 10 0 0 1 376 933" stroke="#a78bfa"/>
+  </g>
+  <g font-family="'Courier New', Courier, monospace" font-size="15" fill="#cfe3f5">
+    <text x="130" y="885">star + point light</text>
+    <text x="130" y="906">helix chase ×90</text>
+    <text x="130" y="934">ornaments ×100+</text>
+    <text x="390" y="885">water · mirror 256²</text>
+    <text x="390" y="906">santa circuit r29</text>
+    <text x="390" y="934">dome r43.5 fresnel</text>
+  </g>
+
+  <!-- ============ SPEC TABLE ============ -->
+  <text x="880" y="252" font-family="'Courier New', Courier, monospace" font-weight="bold" font-size="26"
+        letter-spacing="3" fill="#9ee65c">SPECIFICATION</text>
+  <line x1="880" y1="270" x2="1440" y2="270" stroke="#2c5878" stroke-width="2"/>
+  <g font-family="'Courier New', Courier, monospace" font-size="19">
+    <text x="880" y="316" fill="#7fb3d9">RENDERER</text><text x="1080" y="316" fill="#e8f2fb">three.js r169, vendored</text>
+    <text x="880" y="368" fill="#7fb3d9">PIPELINE</text><text x="1080" y="368" fill="#e8f2fb">bloom → ACES → output</text>
+    <text x="880" y="420" fill="#7fb3d9">TONEMAP</text><text x="1080" y="420" fill="#e8f2fb">ACES filmic · exp 0.82</text>
+    <text x="880" y="472" fill="#7fb3d9">AA</text><text x="1080" y="472" fill="#e8f2fb">4× MSAA · RT samples</text>
+    <text x="880" y="524" fill="#7fb3d9">WATER</text><text x="1080" y="524" fill="#e8f2fb">planar mirror · 256² RT</text>
+    <text x="880" y="576" fill="#7fb3d9">MOBILE</text><text x="1080" y="576" fill="#e8f2fb">dpr 1.0 · lite tier</text>
+    <text x="880" y="628" fill="#7fb3d9">AUDIO</text><text x="1080" y="628" fill="#e8f2fb">WebAudio · zero assets</text>
+    <text x="880" y="680" fill="#7fb3d9">BUILD</text><text x="1080" y="680" fill="#e8f2fb">none · ES modules</text>
+    <text x="880" y="732" fill="#7fb3d9">REPO</text><text x="1080" y="732" fill="#9ee65c">raymondlo84/xmas-tree-demo</text>
+  </g>
+
+  <!-- ============ TITLE BLOCK ============ -->
+  <rect x="1020" y="820" width="440" height="150" fill="#0a1626" fill-opacity="0.6" stroke="#cfe3f5" stroke-width="2"/>
+  <line x1="1020" y1="870" x2="1460" y2="870" stroke="#cfe3f5" stroke-opacity="0.5" stroke-width="1.5"/>
+  <line x1="1020" y1="920" x2="1460" y2="920" stroke="#cfe3f5" stroke-opacity="0.5" stroke-width="1.5"/>
+  <line x1="1240" y1="870" x2="1240" y2="970" stroke="#cfe3f5" stroke-opacity="0.5" stroke-width="1.5"/>
+  <g font-family="'Courier New', Courier, monospace" font-size="15" fill="#cfe3f5">
+    <text x="1035" y="843" fill="#7fb3d9">PROJECT</text>
+    <text x="1130" y="843" font-weight="bold">NVIDIA HOLIDAY EXPRESS</text>
+    <text x="1035" y="893">REV b15 · SCALE 1:1</text>
+    <text x="1255" y="893">SHEET 1 / 1</text>
+    <text x="1035" y="948">DRAWN raymondlo84</text>
+    <text x="1255" y="948">DATE 2026-12-18</text>
+  </g>
+
+  <text x="80" y="965" font-family="'Courier New', Courier, monospace" font-size="15"
+        fill="#5f88a8">PLATE 01 — WIREFRAME ELEVATION · ALL DIMENSIONS IN SCENE UNITS</text>
+</svg>

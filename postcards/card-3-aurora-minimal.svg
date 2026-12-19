@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NVIDIA Holiday Express — CES postcard, Card 3: Aurora Minimal.
+     6x4in (152.4x101.6mm) default, viewBox scales to any print size.
+     Self-contained: no external fonts/images; safe font stacks only. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="152.4mm" height="101.6mm" viewBox="0 0 1524 1016">
+  <title>NVIDIA Holiday Express — Aurora Minimal</title>
+  <desc>Elegant postcard: aurora curtains over a dark hill silhouette with a tiny lit snow-globe, minimal serif typography.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04060f"/>
+      <stop offset="0.45" stop-color="#0a1a2e"/>
+      <stop offset="0.78" stop-color="#0e2a26"/>
+      <stop offset="1" stop-color="#123324"/>
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1a5c3a" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#1a5c3a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtainG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="0.88" stop-color="#34d399" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#6ee7b7" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="curtainV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#a78bfa" stop-opacity="0.13"/>
+      <stop offset="0.9" stop-color="#a78bfa" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c4b5fd" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="globeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#76b900" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#76b900" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1524" height="1016" fill="url(#sky)"/>
+  <ellipse cx="760" cy="760" rx="900" ry="280" fill="url(#horizonGlow)"/>
+
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="120" cy="90" r="1.6" opacity="0.6"/><circle cx="320" cy="150" r="1.2" opacity="0.4"/>
+    <circle cx="540" cy="70" r="1.8" opacity="0.7"/><circle cx="700" cy="180" r="1.3" opacity="0.4"/>
+    <circle cx="860" cy="100" r="1.5" opacity="0.5"/><circle cx="1040" cy="60" r="1.7" opacity="0.6"/>
+    <circle cx="1220" cy="140" r="1.2" opacity="0.4"/><circle cx="1400" cy="80" r="1.8" opacity="0.7"/>
+    <circle cx="1480" cy="220" r="1.3" opacity="0.4"/><circle cx="60" cy="260" r="1.4" opacity="0.4"/>
+    <circle cx="240" cy="330" r="1.2" opacity="0.3"/><circle cx="660" cy="300" r="1.4" opacity="0.35"/>
+    <circle cx="960" cy="260" r="1.2" opacity="0.3"/><circle cx="1160" cy="340" r="1.5" opacity="0.4"/>
+    <circle cx="1340" cy="280" r="1.2" opacity="0.3"/><circle cx="440" cy="220" r="1.3" opacity="0.35"/>
+    <circle cx="1490" cy="420" r="1.4" opacity="0.3"/><circle cx="80" cy="480" r="1.2" opacity="0.25"/>
+    <circle cx="1080" cy="440" r="1.3" opacity="0.3"/><circle cx="620" cy="420" r="1.2" opacity="0.25"/>
+  </g>
+
+  <!-- aurora curtains -->
+  <path d="M 360 -40 C 320 180, 440 340, 380 600 C 360 660, 400 700, 420 720 L 560 700 C 540 640, 580 560, 560 480 C 540 380, 620 240, 580 -40 Z"
+        fill="url(#curtainG)"/>
+  <path d="M 430 -40 C 400 200, 500 380, 450 620 C 440 660, 460 690, 470 710 L 530 700 C 520 640, 550 540, 530 460 C 510 360, 560 220, 530 -40 Z"
+        fill="url(#curtainG)" opacity="0.55"/>
+  <path d="M 880 -40 C 850 200, 950 380, 900 620 C 880 680, 920 720, 940 740 L 1080 720 C 1060 640, 1120 540, 1090 440 C 1060 320, 1140 200, 1100 -40 Z"
+        fill="url(#curtainV)"/>
+  <path d="M 1280 -40 C 1260 160, 1330 320, 1290 540 C 1280 590, 1310 620, 1320 640 L 1420 620 C 1400 540, 1440 440, 1420 360 C 1400 260, 1450 160, 1430 -40 Z"
+        fill="url(#curtainG)" opacity="0.3"/>
+
+  <!-- hills -->
+  <path d="M 0 810 Q 220 770 460 800 T 940 790 T 1524 805 L 1524 1016 L 0 1016 Z" fill="#04070f"/>
+  <path d="M 0 890 Q 380 850 780 885 T 1524 878 L 1524 1016 L 0 1016 Z" fill="#060a12"/>
+
+  <!-- tiny snow-globe silhouette on the hill -->
+  <circle cx="1090" cy="748" r="72" fill="url(#globeGlow)"/>
+  <circle cx="1090" cy="745" r="52" fill="#0a1220" stroke="#1c2a40" stroke-width="2"/>
+  <rect x="1050" y="790" width="80" height="16" rx="4" fill="#0a1220" stroke="#1c2a40" stroke-width="2"/>
+  <polygon points="1090,706 1066,775 1114,775" fill="#166534"/>
+  <circle cx="1080" cy="732" r="2.5" fill="#76b900"/><circle cx="1100" cy="747" r="2.5" fill="#76b900"/>
+  <circle cx="1085" cy="760" r="2.5" fill="#76b900"/><circle cx="1098" cy="722" r="2.5" fill="#76b900"/>
+  <circle cx="1090" cy="700" r="3" fill="#ffd166"/>
+
+  <!-- typography -->
+  <text x="110" y="290" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="8"
+        fill="#cfe8d8" opacity="0.85">NVIDIA × THREE.JS</text>
+  <text x="106" y="418" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="96"
+        fill="#f2f7f4">See the lights.</text>
+  <text x="110" y="497" font-family="Helvetica, Arial, sans-serif" font-size="30"
+        fill="#b8c9c2">A real-time Christmas snow globe —</text>
+  <text x="110" y="542" font-family="Helvetica, Arial, sans-serif" font-size="30"
+        fill="#b8c9c2">bloom, mirror water &amp; aurora, rendered live in your browser.</text>
+  <line x1="110" y1="600" x2="190" y2="600" stroke="#76b900" stroke-width="4"/>
+  <text x="212" y="610" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="22"
+        letter-spacing="4" fill="#9fd45a">LIVE AT CES 2027</text>
+
+  <text x="110" y="950" font-family="'Courier New', Courier, monospace" font-size="20"
+        fill="#6f8a80">github.com/raymondlo84/xmas-tree-demo · WebGL2 · three.js r169 · zero build step</text>
+</svg>

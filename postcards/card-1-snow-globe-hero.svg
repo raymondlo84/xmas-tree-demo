@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NVIDIA Holiday Express — CES postcard, Card 1: Snow Globe Hero.
+     6x4in (152.4x101.6mm) default, viewBox scales to any print size.
+     Self-contained: no external fonts/images; safe font stacks only. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="152.4mm" height="101.6mm" viewBox="0 0 1524 1016">
+  <title>NVIDIA Holiday Express — Snow Globe Hero</title>
+  <desc>A three.js Christmas snow-globe demo postcard: illustrated globe with lit tree, night sky, feature list, CES 2027 badge.</desc>
+
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b16"/>
+      <stop offset="0.55" stop-color="#0d1526"/>
+      <stop offset="1" stop-color="#16233c"/>
+    </linearGradient>
+    <radialGradient id="domeGlass" cx="0.38" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#3a5f8c" stop-opacity="0.5"/>
+      <stop offset="0.6" stop-color="#16293f" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#0a1526" stop-opacity="0.55"/>
+    </radialGradient>
+    <radialGradient id="starGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4527"/>
+      <stop offset="1" stop-color="#38220f"/>
+    </linearGradient>
+    <clipPath id="domeClip"><circle cx="420" cy="470" r="288"/></clipPath>
+  </defs>
+
+  <rect width="1524" height="1016" fill="url(#night)"/>
+
+  <!-- starfield -->
+  <g fill="#ffffff">
+    <circle cx="90" cy="120" r="2" opacity="0.7"/><circle cx="210" cy="70" r="1.5" opacity="0.5"/>
+    <circle cx="330" cy="150" r="2.2" opacity="0.8"/><circle cx="150" cy="260" r="1.4" opacity="0.4"/>
+    <circle cx="60" cy="420" r="1.8" opacity="0.5"/><circle cx="110" cy="600" r="1.5" opacity="0.4"/>
+    <circle cx="70" cy="760" r="1.6" opacity="0.4"/><circle cx="160" cy="880" r="2" opacity="0.5"/>
+    <circle cx="300" cy="930" r="1.4" opacity="0.35"/><circle cx="560" cy="120" r="1.5" opacity="0.45"/>
+    <circle cx="660" cy="60" r="2" opacity="0.6"/><circle cx="60" cy="180" r="1.3" opacity="0.35"/>
+    <circle cx="250" cy="205" r="1.6" opacity="0.4"/><circle cx="700" cy="200" r="1.4" opacity="0.4"/>
+    <circle cx="762" cy="300" r="1.8" opacity="0.5"/><circle cx="900" cy="80" r="1.5" opacity="0.4"/>
+    <circle cx="1010" cy="160" r="1.4" opacity="0.35"/><circle cx="1480" cy="200" r="1.5" opacity="0.4"/>
+    <circle cx="1420" cy="90" r="2" opacity="0.6"/><circle cx="1350" cy="300" r="1.3" opacity="0.35"/>
+    <circle cx="1490" cy="420" r="1.7" opacity="0.45"/><circle cx="1440" cy="560" r="1.4" opacity="0.35"/>
+    <circle cx="1380" cy="700" r="1.8" opacity="0.4"/><circle cx="1460" cy="820" r="1.5" opacity="0.4"/>
+    <circle cx="1300" cy="900" r="1.6" opacity="0.35"/><circle cx="1100" cy="950" r="1.4" opacity="0.3"/>
+    <circle cx="880" cy="920" r="1.7" opacity="0.35"/><circle cx="640" cy="950" r="1.5" opacity="0.3"/>
+    <circle cx="430" cy="960" r="1.4" opacity="0.3"/><circle cx="200" cy="980" r="1.6" opacity="0.3"/>
+  </g>
+  <!-- sparkle crosses -->
+  <g fill="#ffffff" opacity="0.8">
+    <path d="M 300 92 L 302 98 L 308 100 L 302 102 L 300 108 L 298 102 L 292 100 L 298 98 Z"/>
+    <path d="M 1298 452 L 1300 458 L 1306 460 L 1300 462 L 1298 468 L 1296 462 L 1290 460 L 1296 458 Z"/>
+    <path d="M 748 618 L 750 624 L 756 626 L 750 628 L 748 634 L 746 628 L 740 626 L 746 624 Z"/>
+  </g>
+
+  <!-- ============ SNOW GLOBE ============ -->
+  <ellipse cx="420" cy="896" rx="265" ry="18" fill="#000000" opacity="0.35"/>
+
+  <g clip-path="url(#domeClip)">
+    <rect x="130" y="180" width="580" height="580" fill="#0e1c33"/>
+    <!-- water ring -->
+    <ellipse cx="420" cy="700" rx="255" ry="58" fill="#10425e"/>
+    <ellipse cx="420" cy="700" rx="205" ry="45" fill="none" stroke="#3b82a6" stroke-width="2" opacity="0.5"/>
+    <ellipse cx="420" cy="700" rx="150" ry="32" fill="none" stroke="#3b82a6" stroke-width="2" opacity="0.4"/>
+    <!-- island -->
+    <ellipse cx="420" cy="692" rx="168" ry="40" fill="#e8f0fa"/>
+    <ellipse cx="400" cy="684" rx="120" ry="24" fill="#f6faff" opacity="0.7"/>
+    <!-- tree -->
+    <rect x="406" y="596" width="28" height="66" rx="4" fill="#5b3a24"/>
+    <polygon points="420,472 302,644 538,644" fill="#14532d"/>
+    <polygon points="420,420 320,572 520,572" fill="#166534"/>
+    <polygon points="420,368 336,502 504,502" fill="#15803d"/>
+    <polygon points="420,318 352,432 488,432" fill="#76b900"/>
+    <!-- helix light trails -->
+    <path d="M 350 620 C 420 590, 500 560, 470 520 C 440 480, 360 470, 400 430 C 440 390, 480 380, 455 350"
+          fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="0.5 13" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 490 615 C 420 585, 350 555, 385 515 C 415 480, 480 465, 445 425 C 415 392, 385 375, 405 345"
+          fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="0.5 13" stroke-linecap="round" opacity="0.65"/>
+    <!-- ornaments -->
+    <g>
+      <circle cx="378" cy="606" r="10" fill="#e63946"/><circle cx="462" cy="596" r="10" fill="#ffd166"/>
+      <circle cx="348" cy="566" r="9" fill="#4cc9f0"/><circle cx="492" cy="552" r="9" fill="#e63946"/>
+      <circle cx="398" cy="522" r="10" fill="#ffd166"/><circle cx="452" cy="506" r="9" fill="#4cc9f0"/>
+      <circle cx="368" cy="472" r="9" fill="#e63946"/><circle cx="472" cy="458" r="9" fill="#ffd166"/>
+      <circle cx="420" cy="432" r="9" fill="#4cc9f0"/><circle cx="394" cy="392" r="8" fill="#ffd166"/>
+      <circle cx="448" cy="378" r="8" fill="#e63946"/><circle cx="420" cy="352" r="7" fill="#4cc9f0"/>
+    </g>
+    <!-- star topper -->
+    <circle cx="420" cy="296" r="36" fill="url(#starGlow)"/>
+    <path d="M 420 262 L 431 288 L 457 296 L 431 304 L 420 330 L 409 304 L 383 296 L 409 288 Z"
+          fill="#ffd166" stroke="#fff3d6" stroke-width="1"/>
+    <!-- gifts -->
+    <g>
+      <rect x="330" y="634" width="40" height="30" rx="3" fill="#e63946"/>
+      <line x1="350" y1="634" x2="350" y2="664" stroke="#ffd166" stroke-width="4"/>
+      <rect x="472" y="640" width="34" height="26" rx="3" fill="#4cc9f0"/>
+      <line x1="489" y1="640" x2="489" y2="666" stroke="#ffd166" stroke-width="4"/>
+      <rect x="416" y="648" width="28" height="22" rx="3" fill="#ffd166"/>
+      <line x1="430" y1="648" x2="430" y2="670" stroke="#e63946" stroke-width="3.5"/>
+    </g>
+    <!-- snow inside -->
+    <g fill="#ffffff" opacity="0.65">
+      <circle cx="300" cy="300" r="2.5"/><circle cx="350" cy="240" r="2"/><circle cx="420" cy="210" r="2.5"/>
+      <circle cx="490" cy="250" r="2"/><circle cx="540" cy="320" r="2.5"/><circle cx="280" cy="420" r="2"/>
+      <circle cx="560" cy="430" r="2.5"/><circle cx="320" cy="520" r="2"/><circle cx="520" cy="540" r="2"/>
+      <circle cx="250" cy="350" r="2"/><circle cx="590" cy="380" r="2"/><circle cx="380" cy="180" r="2"/>
+      <circle cx="470" cy="190" r="2.5"/><circle cx="230" cy="480" r="2"/><circle cx="600" cy="500" r="2"/>
+    </g>
+  </g>
+  <!-- glass tint + rim + highlight -->
+  <circle cx="420" cy="470" r="290" fill="url(#domeGlass)" opacity="0.16"/>
+  <circle cx="420" cy="470" r="290" fill="none" stroke="#bfe0ff" stroke-width="3.5" opacity="0.45"/>
+  <path d="M 176 329 A 282 282 0 0 1 469 192" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- wooden base -->
+  <path d="M 196 764 L 644 764 L 610 872 Q 420 892 230 872 Z" fill="url(#wood)"/>
+  <rect x="168" y="738" width="504" height="26" rx="13" fill="#d9a441"/>
+  <rect x="168" y="738" width="504" height="26" rx="13" fill="none" stroke="#8a6420" stroke-width="1.5" opacity="0.6"/>
+  <line x1="238" y1="856" x2="602" y2="856" stroke="#d9a441" stroke-width="3" opacity="0.8"/>
+  <text x="420" y="826" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15"
+        letter-spacing="4" fill="#e8c877" opacity="0.9">NVIDIA HOLIDAY EXPRESS</text>
+
+  <!-- ============ TYPE BLOCK ============ -->
+  <text x="810" y="235" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="30"
+        letter-spacing="7" fill="#76b900">NVIDIA × THREE.JS</text>
+  <text x="806" y="358" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="112"
+        fill="#f4f8fc">HOLIDAY</text>
+  <text x="806" y="481" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="112"
+        fill="#76b900">EXPRESS</text>
+  <line x1="812" y1="524" x2="952" y2="524" stroke="#76b900" stroke-width="5"/>
+
+  <g font-family="Helvetica, Arial, sans-serif" font-size="27" fill="#d7e2ee">
+    <polygon points="821,561 831,571 821,581 811,571" fill="#76b900"/>
+    <text x="852" y="581">Real-time bloom &amp; 4× MSAA — everywhere</text>
+    <polygon points="821,613 831,623 821,633 811,623" fill="#76b900"/>
+    <text x="852" y="633">Mirror water, aurora sky &amp; Santa's flight</text>
+    <polygon points="821,665 831,675 821,685 811,675" fill="#76b900"/>
+    <text x="852" y="685">Synth Jingle Bells · click-launch fireworks</text>
+  </g>
+  <text x="812" y="762" font-family="'Courier New', Courier, monospace" font-size="24"
+        fill="#8fa3bf">github.com/raymondlo84/xmas-tree-demo</text>
+
+  <!-- CES badge -->
+  <rect x="1140" y="62" width="330" height="66" rx="33" fill="#76b900" fill-opacity="0.1"
+        stroke="#76b900" stroke-width="2.5"/>
+  <text x="1305" y="105" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold"
+        font-size="24" letter-spacing="2" fill="#a8e063">LIVE DEMO · CES 2027</text>
+
+  <!-- bottom strip -->
+  <line x1="80" y1="938" x2="1444" y2="938" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <text x="762" y="976" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="21"
+        letter-spacing="2" fill="#7d8ea8">THREE.JS R169 · WEBGL2 · ZERO BUILD STEP · 60 FPS · MOBILE-LITE TIER</text>
+</svg>
