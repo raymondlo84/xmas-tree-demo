@@ -139,14 +139,14 @@
     <polygon points="821,665 831,675 821,685 811,675" fill="#76b900"/>
     <text x="852" y="685">Synth Jingle Bells · click-launch fireworks</text>
   </g>
-  <text x="812" y="762" font-family="'Courier New', Courier, monospace" font-size="24"
-        fill="#8fa3bf">github.com/raymondlo84/xmas-tree-demo</text>
-
   <!-- CES badge -->
   <rect x="1140" y="62" width="330" height="66" rx="33" fill="#76b900" fill-opacity="0.1"
         stroke="#76b900" stroke-width="2.5"/>
   <text x="1305" y="105" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold"
         font-size="24" letter-spacing="2" fill="#a8e063">LIVE DEMO · CES 2027</text>
+
+  <text x="1444" y="922" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="15"
+        fill="#5a6b82">github.com/raymondlo84/xmas-tree-demo</text>
 
   <!-- bottom strip -->
   <line x1="80" y1="938" x2="1444" y2="938" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>

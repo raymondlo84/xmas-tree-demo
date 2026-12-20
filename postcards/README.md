@@ -50,3 +50,12 @@ Synthwave grid, faceted neon tree, glowing type and a LIVE DEMO sign.
   identical output in any RIP
 - RGB color — the printer converts to CMYK; no bleed margin included
   (3 mm bleed on request)
+
+## Usage notes
+
+- The designs are deliberately **generic marketing assets** — no personal
+  handles on the cards; each carries only a small, muted footer link to the
+  demo's source.
+- NVIDIA and the NVIDIA logo are trademarks of NVIDIA Corporation. The demo
+  is an unofficial fan project — these cards are design assets for
+  internal/demo marketing use.

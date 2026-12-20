@@ -137,7 +137,9 @@
         letter-spacing="4" fill="#f9a8d4">CES 2027</text>
 
   <text x="80" y="968" font-family="'Courier New', Courier, monospace" font-size="22"
-        fill="#9ca3af">webgl snow globe · three.js r169 · github.com/raymondlo84/xmas-tree-demo</text>
+        fill="#9ca3af">webgl snow globe · three.js r169</text>
   <text x="1444" y="968" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="20"
         fill="#4b5563">0 BUILD STEPS · 100% WEBGL</text>
+  <text x="1444" y="996" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="14"
+        fill="#4b5563">github.com/raymondlo84/xmas-tree-demo</text>
 </svg>

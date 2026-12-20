@@ -124,13 +124,11 @@
   <!-- message -->
   <line x1="240" y1="706" x2="1284" y2="706" stroke="#b3543f" stroke-width="1.5"/>
   <polygon points="762,698 770,706 762,714 754,706" fill="#b3543f"/>
-  <text x="762" y="766" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
+  <text x="762" y="782" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
         font-size="30" fill="#2c3e50">Warmest wishes from the render loop —</text>
-  <text x="762" y="810" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
+  <text x="762" y="826" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
         font-size="30" fill="#2c3e50">may your frames be smooth and your holidays bright.</text>
-  <text x="762" y="862" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic"
-        font-size="28" fill="#b3543f">— raymondlo84</text>
 
-  <text x="762" y="940" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19"
-        letter-spacing="1" fill="#6b5d45">github.com/raymondlo84/xmas-tree-demo · three.js r169 · rendered live in WebGL</text>
+  <text x="762" y="940" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16"
+        letter-spacing="1" fill="#8a7a5e">three.js r169 · rendered live in WebGL · github.com/raymondlo84/xmas-tree-demo</text>
 </svg>

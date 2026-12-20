@@ -148,7 +148,7 @@
     <text x="880" y="576" fill="#7fb3d9">MOBILE</text><text x="1080" y="576" fill="#e8f2fb">dpr 1.0 · lite tier</text>
     <text x="880" y="628" fill="#7fb3d9">AUDIO</text><text x="1080" y="628" fill="#e8f2fb">WebAudio · zero assets</text>
     <text x="880" y="680" fill="#7fb3d9">BUILD</text><text x="1080" y="680" fill="#e8f2fb">none · ES modules</text>
-    <text x="880" y="732" fill="#7fb3d9">REPO</text><text x="1080" y="732" fill="#9ee65c">raymondlo84/xmas-tree-demo</text>
+    <text x="880" y="732" fill="#7fb3d9">SNOW</text><text x="1080" y="732" fill="#e8f2fb">2-layer drift · wind gusts</text>
   </g>
 
   <!-- ============ TITLE BLOCK ============ -->
@@ -161,10 +161,10 @@
     <text x="1130" y="843" font-weight="bold">NVIDIA HOLIDAY EXPRESS</text>
     <text x="1035" y="893">REV b15 · SCALE 1:1</text>
     <text x="1255" y="893">SHEET 1 / 1</text>
-    <text x="1035" y="948">DRAWN raymondlo84</text>
+    <text x="1035" y="948">WEBGL2 · REAL-TIME</text>
     <text x="1255" y="948">DATE 2026-12-18</text>
   </g>
 
   <text x="80" y="965" font-family="'Courier New', Courier, monospace" font-size="15"
-        fill="#5f88a8">PLATE 01 — WIREFRAME ELEVATION · ALL DIMENSIONS IN SCENE UNITS</text>
+        fill="#5f88a8">PLATE 01 — WIREFRAME ELEVATION · SCENE UNITS · github.com/raymondlo84/xmas-tree-demo</text>
 </svg>

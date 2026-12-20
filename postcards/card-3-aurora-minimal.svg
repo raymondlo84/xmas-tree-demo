@@ -89,5 +89,7 @@
         letter-spacing="4" fill="#9fd45a">LIVE AT CES 2027</text>
 
   <text x="110" y="950" font-family="'Courier New', Courier, monospace" font-size="20"
-        fill="#6f8a80">github.com/raymondlo84/xmas-tree-demo · WebGL2 · three.js r169 · zero build step</text>
+        fill="#6f8a80">WebGL2 · three.js r169 · zero build step</text>
+  <text x="1444" y="950" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="15"
+        fill="#5a7268">github.com/raymondlo84/xmas-tree-demo</text>
 </svg>
